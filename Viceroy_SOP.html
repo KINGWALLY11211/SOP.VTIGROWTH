@@ -1,0 +1,4245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a1a">
+<title>The Viceroy Command Playbook — Version 1.0</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /*
+   * VICEROY PALETTE — sourced from LNDMND Deal Brief
+   * Page bg:      #1a1a1a
+   * Card bg:      #242424
+   * Card border:  #c9a84c
+   * Gold bright:  #c9a84c
+   * Gold muted:   #9a7d35
+   * Body text:    #e0d9cc  (warm off-white, readable on dark)
+   * Secondary:    #a09880  (muted warm grey)
+   * White:        #ffffff  (display headings)
+   * Section red:  never — only black/gold/white
+   */
+
+  :root {
+    --page-bg:      #1a1a1a;
+    --card-bg:      #242424;
+    --card-bg-alt:  #2e2e2e;
+    --gold:         #c9a84c;
+    --gold-bright:  #e0be6a;
+    --gold-muted:   #9a7d35;
+    --gold-pale:    #3a3020;
+    --text-primary: #f0ece4;
+    --text-body:    #d4cdc0;
+    --text-muted:   #9a9080;
+    --text-faint:   #6a6258;
+    --white:        #ffffff;
+    --border:       #c9a84c;
+    --border-subtle:#3a3530;
+    --border-mid:   #4a4540;
+
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body:    'Helvetica Neue', 'Arial', sans-serif;
+    --font-mono:    'Courier New', monospace;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── COVER ─────────────────────────────────────────────────────────── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 80px 72px;
+    border-bottom: 2px solid var(--gold);
+    background: var(--page-bg);
+  }
+
+  .cover-wordmark {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 80px;
+  }
+
+  .cover-rule {
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .cover-subtitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 48px;
+    border-top: 1px solid var(--border-mid);
+  }
+
+  .cover-meta p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-meta strong { color: var(--text-body); }
+
+  .cover-tagline {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 320px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ─── LAYOUT ─────────────────────────────────────────────────────────── */
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 48px;
+  }
+
+  @media (max-width: 640px) {
+    .cover { padding: 48px 28px; }
+    .page  { padding: 48px 20px; }
+  }
+
+  /* ─── TABLE OF CONTENTS ──────────────────────────────────────────────── */
+  .toc-section {
+    background: var(--card-bg);
+    border-top: 2px solid var(--gold);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .toc-header {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 600px) { .toc-grid { grid-template-columns: 1fr; } }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+  }
+
+  .toc-item:hover { background: var(--gold-pale); }
+
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    min-width: 28px;
+  }
+
+  .toc-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .toc-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── SECTION HEADERS ────────────────────────────────────────────────── */
+  .section-break {
+    page-break-before: always;
+    border-top: 2px solid var(--gold);
+    padding-top: 48px;
+    margin-top: 64px;
+  }
+
+  .section-break:first-of-type {
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────────────────────── */
+  h3 {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 36px 0 12px;
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-primary);
+    margin: 24px 0 8px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--text-body);
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+
+  ul, ol { margin: 12px 0 20px 20px; }
+
+  li {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-body);
+    margin-bottom: 4px;
+  }
+
+  strong { font-weight: 700; color: var(--text-primary); }
+
+  /* ─── DOCTRINE BLOCK ─────────────────────────────────────────────────── */
+  .doctrine {
+    background: var(--gold-pale);
+    color: var(--gold-bright);
+    padding: 20px 28px;
+    margin: 24px 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+    border-left: 4px solid var(--gold);
+  }
+
+  .doctrine strong {
+    display: block;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-muted);
+    margin-bottom: 8px;
+  }
+
+  /* ─── DIVIDERS ───────────────────────────────────────────────────────── */
+  .rule       { height: 1px; background: var(--border-subtle); margin: 32px 0; }
+  .rule-heavy { height: 2px; background: var(--gold); margin: 40px 0; }
+
+  /* ─── ROLE CARDS ─────────────────────────────────────────────────────── */
+  .role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--gold-muted);
+    border: 2px solid var(--gold-muted);
+    margin: 32px 0;
+  }
+
+  @media (max-width: 640px) { .role-grid { grid-template-columns: 1fr; } }
+
+  .role-card {
+    background: var(--card-bg);
+    padding: 28px 24px;
+  }
+
+  .role-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-mid);
+  }
+
+  .role-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .role-authority {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--page-bg);
+    background: var(--gold);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .role-title-label {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .role-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .role-items li {
+    font-size: 0.8rem;
+    color: var(--text-body);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    line-height: 1.5;
+  }
+
+  .role-items li:last-child { border-bottom: none; }
+
+  .not-owned {
+    background: var(--page-bg);
+    border-left: 3px solid var(--border-mid);
+    padding: 12px 16px;
+    margin-top: 16px;
+  }
+
+  .not-owned-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+  }
+
+  .not-owned li {
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    text-decoration: line-through;
+    border-bottom: none;
+    padding: 2px 0;
+  }
+
+  /* ─── ORG CHART ──────────────────────────────────────────────────────── */
+  .org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 0;
+  }
+
+  .org-node {
+    border: 2px solid var(--border-mid);
+    padding: 16px 32px;
+    text-align: center;
+    background: var(--card-bg);
+    min-width: 200px;
+  }
+
+  .org-node.primary {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+  }
+
+  .org-node-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .org-node.primary .org-node-name { color: var(--gold-bright); }
+
+  .org-node-role {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .org-node.primary .org-node-role { color: var(--gold-muted); }
+
+  .org-node-auth {
+    font-size: 0.65rem;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .org-connector-line {
+    width: 2px;
+    height: 32px;
+    background: var(--gold);
+  }
+
+  .org-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gold-muted);
+    border: 2px solid var(--gold-muted);
+  }
+
+  @media (max-width: 640px) { .org-row { grid-template-columns: 1fr; } }
+
+  .org-row .org-node { border: none; }
+
+  /* ─── TABLES ──────────────────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.78rem;
+  }
+
+  thead th {
+    background: var(--gold-pale);
+    color: var(--gold);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  tbody tr:nth-child(even) td { background: var(--card-bg); }
+  tbody tr:hover td { background: var(--gold-pale); }
+
+  /* Decision matrix — keep semantic colors, ensure readability */
+  td.decision-green  { background: #1a3a1a !important; color: #6fcf6f !important; font-weight: 600; }
+  td.decision-yellow { background: var(--gold-pale) !important; color: var(--gold-bright) !important; font-weight: 600; }
+  td.decision-orange { background: #3a2010 !important; color: #e09050 !important; font-weight: 600; }
+  td.decision-red    { background: #3a1010 !important; color: #e06060 !important; font-weight: 600; }
+
+  td.raci-a     { font-weight: 700; text-align: center; color: var(--white); }
+  td.raci-r     { font-weight: 600; text-align: center; color: var(--text-primary); }
+  td.raci-c     { text-align: center; color: var(--text-muted); }
+  td.raci-i     { text-align: center; color: var(--text-faint); font-style: italic; }
+  td.raci-empty { text-align: center; color: var(--border-mid); }
+
+  .table-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .table-legend span strong { color: var(--text-primary); }
+
+  /* RACI group header rows handled inline */
+
+  /* ─── COMMUNICATION ───────────────────────────────────────────────────── */
+  .comm-example {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--gold-muted);
+    margin: 24px 0;
+  }
+
+  @media (max-width: 600px) { .comm-example { grid-template-columns: 1fr; } }
+
+  .comm-bad  { background: var(--card-bg); padding: 20px; }
+  .comm-good { background: var(--card-bg-alt); padding: 20px; }
+
+  .comm-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .comm-bad  .comm-label { color: #e06060; }
+  .comm-good .comm-label { color: var(--gold); }
+
+  .comm-bad  .comm-text {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .comm-good .comm-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-body);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  /* ─── CHECKLIST ───────────────────────────────────────────────────────── */
+  .checklist { list-style: none; margin: 0 0 20px; padding: 0; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--text-body);
+  }
+
+  .checklist li::before {
+    content: '☐';
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+
+  /* ─── DASHBOARD CARDS ─────────────────────────────────────────────────── */
+  .dashboard-card {
+    border: 1px solid var(--border-mid);
+    margin: 24px 0;
+    page-break-inside: avoid;
+  }
+
+  .dashboard-card-header {
+    background: var(--gold-pale);
+    color: var(--gold);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .dashboard-card-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .dashboard-card-version {
+    font-size: 0.6rem;
+    color: var(--gold-muted);
+    font-family: var(--font-mono);
+  }
+
+  .dashboard-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-subtle);
+  }
+
+  @media (max-width: 540px) { .dashboard-fields { grid-template-columns: 1fr; } }
+
+  .dashboard-field {
+    background: var(--card-bg);
+    padding: 14px 16px;
+  }
+
+  .dashboard-field.full { grid-column: 1 / -1; }
+
+  .field-label {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .field-value {
+    min-height: 28px;
+    border-bottom: 1px solid var(--border-mid);
+    font-size: 0.8rem;
+    color: var(--text-body);
+  }
+
+  /* ─── PHASE BLOCKS ────────────────────────────────────────────────────── */
+  .phase-block {
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin: 24px 0;
+    background: var(--card-bg);
+    page-break-inside: avoid;
+  }
+
+  .phase-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-muted);
+    margin-bottom: 4px;
+  }
+
+  .phase-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .phase-owner {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ─── PROJECT CARDS ───────────────────────────────────────────────────── */
+  .project-card {
+    border: 1px solid var(--border-mid);
+    margin: 24px 0;
+    page-break-inside: avoid;
+  }
+
+  .project-card-header {
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: var(--gold-pale);
+  }
+
+  .project-card-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+
+  .project-card-phase {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-muted);
+  }
+
+  .project-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-subtle);
+  }
+
+  @media (max-width: 540px) { .project-card-body { grid-template-columns: 1fr; } }
+
+  .project-field {
+    background: var(--card-bg);
+    padding: 12px 16px;
+  }
+
+  .project-field.span2 { grid-column: 1 / -1; }
+
+  /* ─── APPENDIX TEMPLATES ──────────────────────────────────────────────── */
+  .template-block {
+    border: 1px solid var(--border-mid);
+    padding: 24px;
+    margin: 20px 0;
+    background: var(--card-bg);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.9;
+    color: var(--text-body);
+    white-space: pre-wrap;
+  }
+
+  .template-title {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  /* ─── CALLOUT ─────────────────────────────────────────────────────────── */
+  .callout {
+    border: 1px solid var(--border-mid);
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px;
+    margin: 20px 0;
+    background: var(--card-bg);
+  }
+
+  .callout p { margin: 0; font-size: 0.82rem; color: var(--text-body); }
+  .callout strong { color: var(--gold-bright); }
+
+  /* ─── SCALE PILLARS ───────────────────────────────────────────────────── */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gold-muted);
+    border: 2px solid var(--gold-muted);
+    margin: 24px 0;
+  }
+
+  @media (max-width: 640px) { .pillar-grid { grid-template-columns: 1fr; } }
+
+  .pillar {
+    background: var(--card-bg);
+    padding: 24px 20px;
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .pillar p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────────────────────────── */
+  .doc-footer {
+    border-top: 2px solid var(--gold);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 80px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    background: var(--card-bg);
+  }
+
+  .doc-footer strong { color: var(--gold); }
+
+  /* ─── EDITABLE FIELDS ────────────────────────────────────────────────── */
+  [contenteditable="true"] {
+    outline: none;
+    cursor: text;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .field-value[contenteditable="true"] {
+    display: block;
+    min-height: 28px;
+    padding: 2px 4px;
+    border-bottom: 1px solid var(--border-mid);
+  }
+
+  .field-value[contenteditable="true"]:hover {
+    background: var(--gold-pale);
+    border-bottom-color: var(--gold-muted);
+  }
+
+  .field-value[contenteditable="true"]:focus {
+    background: var(--gold-pale);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .field-value[contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-faint);
+    font-style: italic;
+    pointer-events: none;
+  }
+
+  td[contenteditable="true"] {
+    min-width: 60px;
+  }
+
+  td[contenteditable="true"]:hover {
+    background: var(--gold-pale) !important;
+    outline: 1px solid var(--gold-muted);
+  }
+
+  td[contenteditable="true"]:focus {
+    background: var(--gold-pale) !important;
+    outline: 2px solid var(--gold);
+  }
+
+  .template-block[contenteditable="true"]:hover {
+    border-color: var(--gold-muted);
+  }
+
+  .template-block[contenteditable="true"]:focus {
+    border-color: var(--gold);
+    outline: none;
+  }
+
+  /* Edit mode indicator */
+  .edit-badge {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gold);
+    color: var(--page-bg);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    z-index: 8000;
+    pointer-events: none;
+  }
+
+  /* ─── SIDE NAVIGATION ─────────────────────────────────────────────────── */
+  #side-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 260px;
+    background: #111111;
+    border-left: 2px solid var(--gold);
+    z-index: 7000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+
+  #side-nav.open { transform: translateX(0); }
+
+  .nav-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .nav-wordmark {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .nav-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--white);
+    font-style: italic;
+  }
+
+  .nav-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--gold-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+
+  .nav-close:hover { color: var(--gold); }
+
+  .nav-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 0;
+  }
+
+  .nav-list::-webkit-scrollbar { width: 4px; }
+  .nav-list::-webkit-scrollbar-track { background: transparent; }
+  .nav-list::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+
+  .nav-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 20px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    transition: background 0.12s, color 0.12s;
+    border-left: 3px solid transparent;
+    line-height: 1.4;
+  }
+
+  .nav-item:hover {
+    background: var(--gold-pale);
+    color: var(--text-primary);
+    border-left-color: var(--gold-muted);
+  }
+
+  .nav-item.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .nav-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--gold-muted);
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-num { color: var(--gold); }
+
+  .nav-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.6rem;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  /* Nav toggle button */
+  #nav-toggle {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: var(--page-bg);
+    border: none;
+    width: 28px;
+    height: 72px;
+    cursor: pointer;
+    z-index: 7001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease, background 0.15s;
+    writing-mode: vertical-rl;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  #nav-toggle:hover { background: var(--gold-bright); }
+  #nav-toggle.shifted { right: 260px; }
+
+  /* Shift main content when nav open */
+  #pw-document { transition: margin-right 0.3s ease; }
+  #pw-document.nav-open { margin-right: 260px; }
+
+  /* ─── PRINT TOOLBAR ──────────────────────────────────────────────────── */
+  #print-toolbar {
+    display: none;
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111111;
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    z-index: 8500;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+
+  #print-toolbar.visible { display: flex; }
+
+  .toolbar-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-mid);
+  }
+
+  .toolbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: none;
+    border: 1px solid var(--border-mid);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .toolbar-btn:hover {
+    background: var(--gold-pale);
+    border-color: var(--gold-muted);
+    color: var(--gold);
+  }
+
+  .toolbar-btn.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111111;
+    font-weight: 700;
+  }
+
+  .toolbar-btn.primary:hover {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+  }
+
+  .toolbar-btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .toolbar-close {
+    background: none;
+    border: none;
+    color: var(--text-faint);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+    margin-left: 4px;
+    transition: color 0.15s;
+  }
+
+  .toolbar-close:hover { color: var(--gold); }
+
+  /* Print scope selector */
+  .scope-select {
+    background: var(--card-bg);
+    border: 1px solid var(--border-mid);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    padding: 7px 10px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .scope-select:focus { border-color: var(--gold); }
+
+  /* ─── PRINT / PDF STYLES ──────────────────────────────────────────────── */
+  @media print {
+    /* Hide all UI chrome */
+    #side-nav,
+    #nav-toggle,
+    #print-toolbar,
+    #pw-gate,
+    .edit-badge     { display: none !important; }
+
+    #pw-document    { margin-right: 0 !important; display: block !important; }
+
+    /* Force light theme for print — readable on paper */
+    :root {
+      --page-bg:      #ffffff;
+      --card-bg:      #f8f8f8;
+      --card-bg-alt:  #f2f2f2;
+      --gold:         #8a6a10;
+      --gold-bright:  #7a5e0e;
+      --gold-muted:   #8a6a10;
+      --gold-pale:    #f5f0e0;
+      --text-primary: #000000;
+      --text-body:    #1a1a1a;
+      --text-muted:   #555555;
+      --text-faint:   #888888;
+      --white:        #000000;
+      --border:       #8a6a10;
+      --border-subtle:#cccccc;
+      --border-mid:   #aaaaaa;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #1a1a1a !important;
+      font-size: 8.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover */
+    .cover {
+      min-height: auto;
+      padding: 48pt 56pt;
+      page-break-after: always;
+      background: #ffffff !important;
+      border-bottom: 2pt solid #8a6a10 !important;
+    }
+
+    .cover-title {
+      font-size: 36pt;
+      color: #000000 !important;
+    }
+
+    .cover-wordmark,
+    .cover-subtitle  { color: #8a6a10 !important; }
+    .cover-rule      { background: #8a6a10 !important; }
+    .cover-meta p    { color: #555555 !important; }
+    .cover-tagline   { color: #555555 !important; }
+
+    /* Sections */
+    .section-break   { page-break-before: always; border-top: 2pt solid #8a6a10 !important; }
+    .toc-section     { page-break-after: always; background: #f8f8f8 !important; border-top: 2pt solid #8a6a10 !important; }
+    .section-title   { color: #000000 !important; }
+    .section-label   { color: #8a6a10 !important; }
+    .section-desc    { color: #555555 !important; border-bottom-color: #cccccc !important; }
+
+    /* Cards and containers */
+    .role-card,
+    .pillar,
+    .dashboard-field,
+    .project-field,
+    .phase-block,
+    .template-block,
+    .callout         { background: #ffffff !important; }
+
+    .role-grid,
+    .pillar-grid,
+    .comm-example    { background: #aaaaaa !important; }
+
+    .dashboard-card-header,
+    .project-card-header { background: #f0e8d0 !important; }
+    .dashboard-card-header,
+    .dashboard-card-title { color: #8a6a10 !important; }
+    .project-card-name   { color: #8a6a10 !important; }
+
+    /* Tables */
+    thead th {
+      background: #1a1a1a !important;
+      color: #c9a84c !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tbody tr:nth-child(even) td { background: #f8f8f8 !important; }
+
+    /* Doctrine blocks */
+    .doctrine {
+      background: #1a1a1a !important;
+      color: #c9a84c !important;
+      border-left: 4pt solid #8a6a10 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Editable fields — show content cleanly */
+    [contenteditable] {
+      border-bottom: 0.5pt solid #aaaaaa !important;
+      background: transparent !important;
+      color: #1a1a1a !important;
+      outline: none !important;
+    }
+
+    /* Typography */
+    h3      { color: #8a6a10 !important; }
+    h4      { color: #1a1a1a !important; }
+    p, li   { color: #1a1a1a !important; }
+    strong  { color: #000000 !important; }
+
+    /* Field labels stay gold */
+    .field-label,
+    .phase-num,
+    .pillar-num,
+    .toc-num,
+    .section-label  { color: #8a6a10 !important; }
+
+    /* TOC */
+    .toc-title      { color: #1a1a1a !important; }
+    .toc-sub        { color: #555555 !important; }
+    .toc-item       { border-bottom-color: #dddddd !important; }
+
+    /* Org chart */
+    .org-node       { background: #ffffff !important; border-color: #1a1a1a !important; }
+    .org-node.primary { background: #1a1a1a !important; }
+    .org-node-name  { color: #000000 !important; }
+    .org-connector-line { background: #8a6a10 !important; }
+    .org-row        { background: #8a6a10 !important; border-color: #8a6a10 !important; }
+
+    /* Checklist */
+    .checklist li::before { color: #8a6a10 !important; }
+    .checklist li   { color: #1a1a1a !important; border-bottom-color: #eeeeee !important; }
+
+    /* Page breaks */
+    .role-grid,
+    .org-chart,
+    .dashboard-card,
+    .project-card,
+    .phase-block,
+    .comm-example,
+    .template-block { page-break-inside: avoid; }
+
+    .page           { padding: 32pt 40pt; }
+    .doc-footer     { margin-top: 32pt; background: #f8f8f8 !important; border-top: 2pt solid #8a6a10 !important; }
+    .doc-footer strong { color: #8a6a10 !important; }
+
+    a { color: inherit; text-decoration: none; }
+    thead { display: table-header-group; }
+    tbody tr { page-break-inside: avoid; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     MOBILE OPTIMISATION — 768px and below
+  ══════════════════════════════════════════════════════════════════════ */
+  @media (max-width: 768px) {
+
+    /* ── Base ─────────────────────────────────────────────────────────── */
+    html { font-size: 15px; }
+
+    body { -webkit-text-size-adjust: 100%; }
+
+    /* ── Cover ────────────────────────────────────────────────────────── */
+    .cover {
+      padding: 40px 24px 32px;
+      min-height: 100svh;
+    }
+
+    .cover-wordmark { margin-bottom: 40px; letter-spacing: 0.2em; }
+
+    .cover-title { font-size: clamp(2rem, 9vw, 3rem); margin-bottom: 16px; }
+
+    .cover-rule { margin: 20px 0; }
+
+    .cover-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .cover-tagline {
+      text-align: left;
+      max-width: 100%;
+      font-size: 0.9rem;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────────────── */
+    .page { padding: 32px 20px; }
+
+    /* ── TOC ──────────────────────────────────────────────────────────── */
+    .toc-section .page { padding: 28px 20px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .toc-item { padding: 11px 4px; }
+    .toc-title { font-size: 0.82rem; }
+
+    /* ── Section headers ──────────────────────────────────────────────── */
+    .section-break { padding-top: 32px; margin-top: 40px; }
+    .section-title { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+    .section-desc  { margin-bottom: 24px; padding-bottom: 20px; }
+
+    /* ── Typography ───────────────────────────────────────────────────── */
+    p, li { font-size: 0.875rem; }
+    h3    { margin: 24px 0 10px; }
+
+    /* ── Doctrine ─────────────────────────────────────────────────────── */
+    .doctrine { padding: 16px 18px; font-size: 0.9rem; }
+
+    /* ── Role grid ────────────────────────────────────────────────────── */
+    .role-grid { grid-template-columns: 1fr; }
+
+    .role-card { padding: 20px 16px; }
+
+    .role-card-header {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-authority { align-self: flex-start; }
+
+    /* Wally card inner 2-col → 1-col */
+    .role-card > div[style*="grid-template-columns:1fr 1fr"] {
+      display: block !important;
+    }
+
+    .not-owned { margin-top: 12px; }
+
+    /* ── Org chart ────────────────────────────────────────────────────── */
+    .org-node { min-width: 0; padding: 14px 16px; }
+    .org-row  { grid-template-columns: 1fr; }
+
+    /* ── Tables — horizontal scroll ───────────────────────────────────── */
+    table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      font-size: 0.72rem;
+    }
+
+    thead th { padding: 8px 10px; font-size: 0.56rem; }
+    tbody td  { padding: 8px 10px; }
+
+    /* Make wide tables scrollable within a styled wrapper */
+    .table-scroll-hint {
+      font-size: 0.6rem;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* ── Dashboard cards ──────────────────────────────────────────────── */
+    .dashboard-fields { grid-template-columns: 1fr; }
+
+    .dashboard-field.full { grid-column: 1; }
+
+    .dashboard-card-header {
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 14px;
+    }
+
+    /* ── Project cards ────────────────────────────────────────────────── */
+    .project-card-body { grid-template-columns: 1fr; }
+    .project-field.span2 { grid-column: 1; }
+
+    .project-card-header {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ── Phase blocks ─────────────────────────────────────────────────── */
+    .phase-block { padding: 16px 16px; }
+
+    /* ── Pillar grid ──────────────────────────────────────────────────── */
+    .pillar-grid { grid-template-columns: 1fr; }
+    .pillar { padding: 18px 16px; }
+
+    /* ── Comm example ─────────────────────────────────────────────────── */
+    .comm-example { grid-template-columns: 1fr; }
+
+    /* ── Template blocks ──────────────────────────────────────────────── */
+    .template-block {
+      font-size: 0.68rem;
+      padding: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ── Checklist ────────────────────────────────────────────────────── */
+    .checklist li { font-size: 0.8rem; padding: 10px 0; }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .doc-footer {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      padding: 24px 20px;
+      margin-top: 48px;
+    }
+
+    /* ── Editable fields — larger tap targets ─────────────────────────── */
+    .field-value[contenteditable="true"] {
+      min-height: 36px;
+      padding: 6px 8px;
+      font-size: 0.875rem;
+    }
+
+    td[contenteditable="true"] { min-height: 36px; }
+
+    /* ── Side nav — full screen overlay on mobile ─────────────────────── */
+    #side-nav {
+      width: 100%;
+      border-left: none;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    #side-nav.open { transform: translateX(0); }
+
+    #nav-toggle {
+      width: 44px;
+      height: 44px;
+      top: 16px;
+      transform: none;
+      border-radius: 0;
+      writing-mode: horizontal-tb;
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+
+    #nav-toggle.shifted { right: 0; top: 16px; }
+
+    #pw-document.nav-open { margin-right: 0; }
+
+    .nav-item {
+      padding: 14px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ── Print toolbar — stacks on mobile ─────────────────────────────── */
+    #print-toolbar {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      transform: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      border-top: 2px solid var(--gold);
+      border-radius: 0;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      justify-content: center;
+    }
+
+    .toolbar-label { width: 100%; text-align: center; }
+
+    .scope-select {
+      width: 100%;
+      font-size: 0.8rem;
+      padding: 10px 12px;
+    }
+
+    .toolbar-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      min-height: 44px;
+    }
+
+    .toolbar-divider { display: none; }
+
+    .toolbar-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    /* ── Password gate ────────────────────────────────────────────────── */
+    .pw-box {
+      padding: 36px 24px;
+      width: 95%;
+    }
+
+    .pw-title { font-size: 1.3rem; }
+
+    .pw-input {
+      font-size: 1rem;
+      padding: 14px 14px;
+    }
+
+    .pw-btn {
+      padding: 16px 24px;
+      font-size: 0.72rem;
+      min-height: 48px;
+    }
+
+    /* ── Status board inline grid ─────────────────────────────────────── */
+    div[style*="grid-template-columns:1fr 1fr 1fr 1fr"] {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  /* ── Very small screens ──────────────────────────────────────────────── */
+  @media (max-width: 380px) {
+    .cover { padding: 28px 16px; }
+    .page  { padding: 24px 14px; }
+    .cover-title { font-size: 1.9rem; }
+    .pw-box { padding: 28px 16px; }
+    div[style*="grid-template-columns:1fr 1fr 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  /* ─── PASSWORD GATE ─────────────────────────────────────────────────── */
+  #pw-gate {
+    position: fixed;
+    inset: 0;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  #pw-gate.hidden { display: none; }
+
+  .pw-box {
+    border: 1px solid #c9a84c;
+    padding: 56px 48px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    background: #242424;
+  }
+
+  .pw-wordmark {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 32px;
+  }
+
+  .pw-rule {
+    width: 100%;
+    height: 1px;
+    background: #c9a84c;
+    margin: 0 0 32px;
+  }
+
+  .pw-title {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .pw-subtitle {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 40px;
+  }
+
+  .pw-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #9a7d35;
+    display: block;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  .pw-input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #4a4540;
+    border-bottom: 2px solid #c9a84c;
+    color: #f0ece4;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    outline: none;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+
+  .pw-input:focus { border-bottom-color: #e0be6a; }
+
+  .pw-input.error { border-bottom-color: #e06060; }
+
+  .pw-btn {
+    width: 100%;
+    background: #c9a84c;
+    color: #1a1a1a;
+    border: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .pw-btn:hover { background: #e0be6a; }
+
+  .pw-error {
+    font-size: 0.7rem;
+    color: #e06060;
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+    min-height: 20px;
+  }
+
+  .pw-footer {
+    font-size: 0.6rem;
+    color: #4a4540;
+    letter-spacing: 0.1em;
+    margin-top: 32px;
+    text-transform: uppercase;
+  }
+
+  #pw-document { display: none; }
+  #pw-document.visible { display: block; }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="pw-gate">
+  <div class="pw-box">
+    <div class="pw-wordmark">VTI Growth Inc. &mdash; Viceroy United</div>
+    <div class="pw-rule"></div>
+    <div class="pw-title">The Viceroy<br>Command Playbook</div>
+    <div class="pw-subtitle">Restricted — Internal Use Only</div>
+    <label class="pw-label" for="pw-input">Access Code</label>
+    <input class="pw-input" id="pw-input" type="password" placeholder="Enter password" autocomplete="off" />
+    <button class="pw-btn" onclick="checkPassword()">Unlock Document</button>
+    <div class="pw-error" id="pw-error"></div>
+    <div class="pw-footer">Confidential &middot; Leadership Access Only</div>
+  </div>
+</div>
+
+<!-- NAV TOGGLE BUTTON -->
+<button id="nav-toggle" onclick="toggleNav()">Sections</button>
+
+<!-- PRINT TOOLBAR -->
+<div id="print-toolbar">
+  <span class="toolbar-label">Export</span>
+  <div class="toolbar-divider"></div>
+  <select class="scope-select" id="print-scope">
+    <option value="all">Full Document</option>
+    <option value="section-I">I — Founder Doctrine</option>
+    <option value="section-II">II — Command Structure</option>
+    <option value="section-III">III — Responsibility Matrix</option>
+    <option value="section-IV">IV — Weekly Command Center</option>
+    <option value="section-V">V — Project Dashboards</option>
+    <option value="section-VI">VI — Project Lifecycle SOP</option>
+    <option value="section-VII">VII — Active Project Stack</option>
+    <option value="section-VIII">VIII — Role Playbooks</option>
+    <option value="section-IX">IX — Scale Playbook</option>
+    <option value="section-X">X — Appendix Templates</option>
+    <option value="section-XI">XI — Live Status Board</option>
+    <option value="section-XII">XII — Sub Scorecard</option>
+    <option value="section-XIII">XIII — Change Order Log</option>
+    <option value="section-XIV">XIV — Acquisition Pipeline</option>
+    <option value="section-XV">XV — Draw Schedule</option>
+    <option value="section-XVI">XVI — Investor Update</option>
+    <option value="section-XVII">XVII — Vendor Database</option>
+    <option value="section-XVIII">XVIII — Project Onboarding</option>
+    <option value="section-XIX">XIX — Meeting Minutes</option>
+  </select>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn" onclick="printDoc()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print
+  </button>
+  <button class="toolbar-btn primary" onclick="savePDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Save as PDF
+  </button>
+  <button class="toolbar-close" onclick="hideToolbar()" title="Close">✕</button>
+</div>
+
+<!-- SIDE NAVIGATION -->
+<div id="side-nav">
+  <div class="nav-header">
+    <div class="nav-wordmark">Viceroy United</div>
+    <div class="nav-title">Command Playbook</div>
+    <button class="nav-close" onclick="toggleNav()">✕</button>
+  </div>
+  <nav class="nav-list">
+    <a class="nav-item" href="#section-I" onclick="navClick(this)"><span class="nav-num">I</span>Founder Doctrine</a>
+    <a class="nav-item" href="#section-II" onclick="navClick(this)"><span class="nav-num">II</span>Command Structure</a>
+    <a class="nav-item" href="#section-III" onclick="navClick(this)"><span class="nav-num">III</span>Responsibility Matrix</a>
+    <a class="nav-item" href="#section-IV" onclick="navClick(this)"><span class="nav-num">IV</span>Weekly Command Center</a>
+    <a class="nav-item" href="#section-V" onclick="navClick(this)"><span class="nav-num">V</span>Project Dashboards</a>
+    <a class="nav-item" href="#section-VI" onclick="navClick(this)"><span class="nav-num">VI</span>Project Lifecycle SOP</a>
+    <a class="nav-item" href="#section-VII" onclick="navClick(this)"><span class="nav-num">VII</span>Active Project Stack</a>
+    <a class="nav-item" href="#section-VIII" onclick="navClick(this)"><span class="nav-num">VIII</span>Role Playbooks</a>
+    <a class="nav-item" href="#section-IX" onclick="navClick(this)"><span class="nav-num">IX</span>Scale Playbook</a>
+    <a class="nav-item" href="#section-X" onclick="navClick(this)"><span class="nav-num">X</span>Appendix Templates</a>
+    <a class="nav-item" href="#section-XI" onclick="navClick(this)"><span class="nav-num">XI</span>Live Status Board</a>
+    <a class="nav-item" href="#section-XII" onclick="navClick(this)"><span class="nav-num">XII</span>Subcontractor Scorecard</a>
+    <a class="nav-item" href="#section-XIII" onclick="navClick(this)"><span class="nav-num">XIII</span>Change Order Log</a>
+    <a class="nav-item" href="#section-XIV" onclick="navClick(this)"><span class="nav-num">XIV</span>Acquisition Pipeline</a>
+    <a class="nav-item" href="#section-XV" onclick="navClick(this)"><span class="nav-num">XV</span>Draw Schedule</a>
+    <a class="nav-item" href="#section-XVI" onclick="navClick(this)"><span class="nav-num">XVI</span>Investor Update</a>
+    <a class="nav-item" href="#section-XVII" onclick="navClick(this)"><span class="nav-num">XVII</span>Vendor Database</a>
+    <a class="nav-item" href="#section-XVIII" onclick="navClick(this)"><span class="nav-num">XVIII</span>Project Onboarding</a>
+    <a class="nav-item" href="#section-XIX" onclick="navClick(this)"><span class="nav-num">XIX</span>Meeting Minutes</a>
+  </nav>
+  <div class="nav-footer">VTI Growth Inc. · Internal Use Only</div>
+</div>
+
+<!-- DOCUMENT (hidden until unlocked) -->
+<div id="pw-document">
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-wordmark">VTI Growth Inc. — Viceroy United Operations</div>
+    <div class="cover-rule"></div>
+    <div class="cover-title">The Viceroy<br>Command Playbook</div>
+    <div class="cover-subtitle">Version 2.0 — Internal Operating Constitution</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <p><strong>Classification:</strong> Internal — Leadership Only</p>
+      <p><strong>Applies to:</strong> All Active Viceroy Projects</p>
+      <p><strong>Governing Entity:</strong> VTI Growth Inc.</p>
+      <p><strong>Effective:</strong> Upon Distribution</p>
+    </div>
+    <div class="cover-tagline">"Viceroy touches capital and decisions — not drywall."</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+══════════════════════════════════════════════════════════════════════ -->
+<div class="toc-section">
+  <div class="page">
+    <div class="toc-header">Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#section-I">
+        <span class="toc-num">I</span>
+        <div><div class="toc-title">Founder Doctrine</div><div class="toc-sub">Platform over chaos</div></div>
+      </a>
+      <a class="toc-item" href="#section-II">
+        <span class="toc-num">II</span>
+        <div><div class="toc-title">Command Structure</div><div class="toc-sub">Org chart & authority</div></div>
+      </a>
+      <a class="toc-item" href="#section-III">
+        <span class="toc-num">III</span>
+        <div><div class="toc-title">Full Responsibility Matrix</div><div class="toc-sub">RACI across all functions</div></div>
+      </a>
+      <a class="toc-item" href="#section-IV">
+        <span class="toc-num">IV</span>
+        <div><div class="toc-title">Weekly Command Center</div><div class="toc-sub">Rhythm, memos, meetings</div></div>
+      </a>
+      <a class="toc-item" href="#section-V">
+        <span class="toc-num">V</span>
+        <div><div class="toc-title">Project Dashboards</div><div class="toc-sub">Trackers & scorecards</div></div>
+      </a>
+      <a class="toc-item" href="#section-VI">
+        <span class="toc-num">VI</span>
+        <div><div class="toc-title">Project Lifecycle SOP</div><div class="toc-sub">Acquire → Harvest</div></div>
+      </a>
+      <a class="toc-item" href="#section-VII">
+        <span class="toc-num">VII</span>
+        <div><div class="toc-title">Active Project Stack</div><div class="toc-sub">Sherrell, Pinebrook, Miriam, Kayron</div></div>
+      </a>
+      <a class="toc-item" href="#section-VIII">
+        <span class="toc-num">VIII</span>
+        <div><div class="toc-title">Role Playbooks</div><div class="toc-sub">SOPs by command function</div></div>
+      </a>
+      <a class="toc-item" href="#section-IX">
+        <span class="toc-num">IX</span>
+        <div><div class="toc-title">Scale Playbook</div><div class="toc-sub">4 → 10 → institutional</div></div>
+      </a>
+      <a class="toc-item" href="#section-X">
+        <span class="toc-num">X</span>
+        <div><div class="toc-title">Appendix Templates</div><div class="toc-sub">Memos, handoffs, forms</div></div>
+      </a>
+      <a class="toc-item" href="#section-XI">
+        <span class="toc-num">XI</span>
+        <div><div class="toc-title">Live Project Status Board</div><div class="toc-sub">Monday portfolio dashboard</div></div>
+      </a>
+      <a class="toc-item" href="#section-XII">
+        <span class="toc-num">XII</span>
+        <div><div class="toc-title">Subcontractor Scorecard</div><div class="toc-sub">Performance rating system</div></div>
+      </a>
+      <a class="toc-item" href="#section-XIII">
+        <span class="toc-num">XIII</span>
+        <div><div class="toc-title">Change Order Log</div><div class="toc-sub">Every budget change documented</div></div>
+      </a>
+      <a class="toc-item" href="#section-XIV">
+        <span class="toc-num">XIV</span>
+        <div><div class="toc-title">Acquisition Pipeline Tracker</div><div class="toc-sub">Full-funnel deal visibility</div></div>
+      </a>
+      <a class="toc-item" href="#section-XV">
+        <span class="toc-num">XV</span>
+        <div><div class="toc-title">Draw Schedule Template</div><div class="toc-sub">Milestone-based draw calendar</div></div>
+      </a>
+      <a class="toc-item" href="#section-XVI">
+        <span class="toc-num">XVI</span>
+        <div><div class="toc-title">Investor Update Template</div><div class="toc-sub">Quarterly LP communication</div></div>
+      </a>
+      <a class="toc-item" href="#section-XVII">
+        <span class="toc-num">XVII</span>
+        <div><div class="toc-title">Vendor &amp; Sub Database</div><div class="toc-sub">Master roster by trade</div></div>
+      </a>
+      <a class="toc-item" href="#section-XVIII">
+        <span class="toc-num">XVIII</span>
+        <div><div class="toc-title">New Project Onboarding</div><div class="toc-sub">Auto-triggered at close</div></div>
+      </a>
+      <a class="toc-item" href="#section-XIX">
+        <span class="toc-num">XIX</span>
+        <div><div class="toc-title">Monday Meeting Minutes</div><div class="toc-sub">Decisions → action items</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION I — FOUNDER DOCTRINE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-I" class="section-break" style="margin-top:0; padding-top:0; border-top:none;">
+  <div class="section-label">Section I</div>
+  <div class="section-title">Founder Doctrine</div>
+  <div class="section-desc">The operating philosophy that governs the entire system</div>
+</div>
+
+<p>Viceroy is not a hustle shop. Viceroy is a vertically integrated real estate development and investment platform — built to aggregate, compound, and institutionalize value across acquisitions, capital markets, design, construction, and exit. Every role, every meeting, every decision inside this playbook exists to protect and accelerate that mission.</p>
+
+<p>The founder's time and attention are the scarcest assets in the organization. They must be deployed with surgical precision — in capital allocation, strategic relationships, acquisitions, financing, and exits. Every hour spent chasing a subcontractor, coordinating an inspection, or managing a vendor escalation is an hour stolen from platform-level value creation.</p>
+
+<div class="doctrine">
+  <strong>Doctrine</strong>
+  "Delegated authority cannot be revoked emotionally. Command is not a mood — it is a structure."
+</div>
+
+<h3>Platform Over Chaos</h3>
+<p>The difference between a developer and a platform is command architecture. Developers react. Platforms operate. The Viceroy Command Playbook exists to convert Viceroy operations from reactive chaos into a disciplined, scalable, founder-independent execution machine.</p>
+
+<p>When the system works, Wally moves capital. Crystal moves product. Sam moves projects. Lyka moves information. None of them step into each other's lane without explicit authority.</p>
+
+<h3>The Non-Negotiable Rules</h3>
+<ul>
+  <li><strong>Founder energy belongs in capital, strategy, acquisitions, relationships, financing, and exits.</strong> That is the mandate. That is the value multiplier.</li>
+  <li><strong>Delegated authority must be honored.</strong> If Sam owns construction execution, Sam owns construction execution — including the uncomfortable decisions within his mandate. Undermining delegated authority breaks the system.</li>
+  <li><strong>No side-door command.</strong> Directives do not bypass the command structure. A decision made outside of designated authority must be ratified through proper channels — or it doesn't exist.</li>
+  <li><strong>Every issue escalates through the escalation format.</strong> Problem identification is not enough. Analysis, options, recommendation, and decision request must accompany every escalation.</li>
+  <li><strong>The weekly operating rhythm is non-negotiable.</strong> Thursday. Friday. Monday. Every project. Every week. Without exception.</li>
+  <li><strong>Dashboards are truth.</strong> If it's not on the dashboard, it didn't happen. The command center runs on data, not on verbal assurances.</li>
+</ul>
+
+<div class="doctrine">
+  <strong>Operating Loop</strong>
+  "Acquire → Design → Build → Activate → Harvest → Repeat"
+</div>
+
+<h3>On Scale</h3>
+<p>The playbook you are reading is not built for four projects. It is built for forty. Every system, SOP, template, and protocol is engineered to survive at institutional scale without requiring founder involvement to function. Execute it at four projects with the rigor of forty — and the path to forty becomes inevitable.</p>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION II — COMMAND STRUCTURE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-II" class="section-break">
+  <div class="section-label">Section II</div>
+  <div class="section-title">Command Structure</div>
+  <div class="section-desc">Organizational authority, roles, and the decision authority matrix</div>
+</div>
+
+<!-- ORG CHART -->
+<div class="org-chart">
+  <div class="org-top">
+    <div class="org-node primary">
+      <div class="org-node-name">Wally</div>
+      <div class="org-node-role">Chairman / Chief Investment Officer</div>
+      <div class="org-node-auth">Capital Authority</div>
+    </div>
+  </div>
+  <div class="org-connector-line"></div>
+  <div class="org-row">
+    <div class="org-node">
+      <div class="org-node-name">Crystal</div>
+      <div class="org-node-role">Chief Design + Asset Experience Officer</div>
+      <div class="org-node-auth">Product Authority</div>
+    </div>
+    <div class="org-node">
+      <div class="org-node-name">Sam</div>
+      <div class="org-node-role">Director of Development / Construction Commander</div>
+      <div class="org-node-auth">Execution Authority</div>
+    </div>
+    <div class="org-node">
+      <div class="org-node-name">Lyka</div>
+      <div class="org-node-role">Chief of Staff / Command Operations</div>
+      <div class="org-node-auth">Information Authority</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE CARDS -->
+<div class="role-grid">
+
+  <!-- WALLY -->
+  <div class="role-card" style="grid-column: 1 / -1;">
+    <div class="role-card-header">
+      <div>
+        <div class="role-title-label">Chairman / Chief Investment Officer</div>
+        <div class="role-name">Wally</div>
+      </div>
+      <div class="role-authority">Capital Authority</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+      <div>
+        <h3 style="margin-top:0;">Owns</h3>
+        <ul class="role-items">
+          <li>Acquisitions &amp; off-market sourcing</li>
+          <li>Broker &amp; seller relationships</li>
+          <li>Underwriting approval</li>
+          <li>Capital stack design</li>
+          <li>Debt sourcing &amp; lender relationships</li>
+          <li>Investor relationships &amp; equity raises</li>
+          <li>Municipal leverage &amp; political relationships</li>
+          <li>Strategic partnerships</li>
+          <li>Final executive approvals</li>
+          <li>Refinance strategy</li>
+          <li>Hold vs. sell decisions</li>
+          <li>Disposition timing</li>
+          <li>1031 strategy &amp; capital recycling</li>
+        </ul>
+      </div>
+      <div>
+        <div class="not-owned">
+          <div class="not-owned-label">Does Not Own</div>
+          <ul class="role-items">
+            <li>Subcontractor chasing</li>
+            <li>Inspection scheduling</li>
+            <li>Punchlist management</li>
+            <li>Procurement follow-up</li>
+            <li>Vendor excuse management</li>
+            <li>Day-to-day construction chaos</li>
+          </ul>
+        </div>
+        <div class="doctrine" style="margin-top:16px; font-size:0.85rem;">
+          <strong>Doctrine</strong>
+          Wally touches capital and decisions, not drywall.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRYSTAL -->
+  <div class="role-card">
+    <div class="role-card-header">
+      <div>
+        <div class="role-title-label">Chief Design + Asset Experience Officer</div>
+        <div class="role-name">Crystal</div>
+      </div>
+      <div class="role-authority">Product Authority</div>
+    </div>
+    <h3 style="margin-top:12px;">Pre-Construction</h3>
+    <ul class="role-items">
+      <li>Interior design direction</li>
+      <li>Architect collaboration</li>
+      <li>Finish selections (tile, flooring, paint, lighting, plumbing, cabinetry, appliances)</li>
+      <li>Buyer/tenant experience logic</li>
+      <li>Product positioning &amp; luxury differentiation</li>
+    </ul>
+    <h3>Post-Construction</h3>
+    <ul class="role-items">
+      <li>Staging, furniture &amp; accessories</li>
+      <li>Art curation &amp; photography readiness</li>
+      <li>Airbnb &amp; executive housing setup</li>
+      <li>Hospitality vendor setup</li>
+      <li>Leasing readiness &amp; guest experience standards</li>
+    </ul>
+    <div class="not-owned" style="margin-top:16px;">
+      <div class="not-owned-label">Does Not Own</div>
+      <ul class="role-items">
+        <li>Contractor scheduling</li>
+        <li>Permit corrections</li>
+        <li>Inspection management</li>
+      </ul>
+    </div>
+    <div class="doctrine" style="margin-top:16px; font-size:0.8rem;">
+      <strong>Doctrine</strong>
+      Crystal defines product excellence.
+    </div>
+  </div>
+
+  <!-- SAM -->
+  <div class="role-card">
+    <div class="role-card-header">
+      <div>
+        <div class="role-title-label">Director of Development / Construction Commander</div>
+        <div class="role-name">Sam</div>
+      </div>
+      <div class="role-authority">Execution Authority</div>
+    </div>
+    <h3 style="margin-top:12px;">Owns</h3>
+    <ul class="role-items">
+      <li>Construction scheduling &amp; sequencing</li>
+      <li>Subcontractor management &amp; accountability</li>
+      <li>Labor coordination &amp; field walkthroughs</li>
+      <li>Workmanship oversight &amp; QA/QC</li>
+      <li>Permit coordination &amp; inspections</li>
+      <li>Procurement &amp; material tracking</li>
+      <li>Budget variance identification</li>
+      <li>Cost containment recommendations</li>
+      <li>Draw package support</li>
+      <li>Punchlist control &amp; completion verification</li>
+    </ul>
+    <h3>Decision Authority</h3>
+    <ul class="role-items">
+      <li><strong>$0–$5,000:</strong> Sam autonomous — must log</li>
+      <li><strong>$5,000–$10,000:</strong> Sam recommends, Wally approves</li>
+    </ul>
+    <div class="doctrine" style="margin-top:16px; font-size:0.8rem;">
+      <strong>Doctrine</strong>
+      Sam owns outcomes, not updates.
+    </div>
+  </div>
+
+  <!-- LYKA -->
+  <div class="role-card" style="grid-column: 1 / -1;">
+    <div class="role-card-header">
+      <div>
+        <div class="role-title-label">Chief of Staff / Command Operations</div>
+        <div class="role-name">Lyka</div>
+      </div>
+      <div class="role-authority">Information Authority</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+      <div>
+        <h3 style="margin-top:0;">Owns</h3>
+        <ul class="role-items">
+          <li>Thursday intelligence collection</li>
+          <li>Friday executive memo (deadline: 1:00 PM)</li>
+          <li>Monday command meeting orchestration</li>
+          <li>Issue routing &amp; escalation integrity</li>
+          <li>Dashboard management</li>
+          <li>Document &amp; contract archive</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Also Owns</h3>
+        <ul class="role-items">
+          <li>COI &amp; W9 tracking</li>
+          <li>Invoice organization</li>
+          <li>Permit &amp; inspection file tracking</li>
+          <li>Procurement log tracking</li>
+          <li>Action item follow-up</li>
+          <li>Accountability reminders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="doctrine" style="margin-top:16px; font-size:0.85rem;">
+      <strong>Doctrine</strong>
+      Lyka moves information so leadership can move decisively. Nothing dies in inboxes.
+    </div>
+  </div>
+
+</div>
+
+<!-- DECISION AUTHORITY MATRIX -->
+<h3>Decision Authority Matrix</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Color</th>
+      <th>Amount Range</th>
+      <th>Decision Maker</th>
+      <th>Protocol</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="decision-green">🟢 Green</td>
+      <td>$0 – $5,000</td>
+      <td><strong>Sam</strong></td>
+      <td>Autonomous execution — decision must be logged</td>
+    </tr>
+    <tr>
+      <td class="decision-yellow">🟡 Yellow</td>
+      <td>$5,000 – $10,000</td>
+      <td><strong>Sam recommends / Wally approves</strong></td>
+      <td>Controlled approval — escalation format required</td>
+    </tr>
+    <tr>
+      <td class="decision-orange">🟠 Orange</td>
+      <td>$10,000 – $25,000</td>
+      <td><strong>Executive Review</strong></td>
+      <td>Formal approval required — full analysis memo</td>
+    </tr>
+    <tr>
+      <td class="decision-red">🔴 Red</td>
+      <td>$25,000+</td>
+      <td><strong>Wally</strong></td>
+      <td>Executive capital control — no exceptions</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <p><strong>Always Wally — regardless of dollar amount:</strong> Acquisitions · Financing · Investor matters · Legal exposure · Municipal escalations · Strategic design pivots · Major budget resets · Partnerships · Exit strategy · Refinance · Sale decisions</p>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION III — RACI MATRIX
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-III" class="section-break">
+  <div class="section-label">Section III</div>
+  <div class="section-title">Full Responsibility Matrix</div>
+  <div class="section-desc">RACI across all Viceroy operating functions</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:38%;">Function</th>
+      <th style="width:14%;">Wally</th>
+      <th style="width:14%;">Crystal</th>
+      <th style="width:14%;">Sam</th>
+      <th style="width:14%;">Lyka</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="5" style="background:#3a3020; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c; padding:8px 12px;">CAPITAL &amp; ACQUISITIONS</td></tr>
+    <tr><td>Acquisitions</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-i">I</td><td class="raci-i">I</td></tr>
+    <tr><td>Underwriting Approval</td><td class="raci-a">A/R</td><td class="raci-c">C</td><td class="raci-c">C</td><td class="raci-i">I</td></tr>
+    <tr><td>Capital Stack Design</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-empty">—</td><td class="raci-i">I</td></tr>
+    <tr><td>Lender Relationships</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-c">C</td><td class="raci-i">I</td></tr>
+    <tr><td>Investor Relationships</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-empty">—</td><td class="raci-i">I</td></tr>
+    <tr><td>Municipal Escalations</td><td class="raci-a">A</td><td class="raci-empty">—</td><td class="raci-r">R</td><td class="raci-c">C</td></tr>
+
+    <tr><td colspan="5" style="background:#3a3020; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c; padding:8px 12px;">DESIGN &amp; PRODUCT</td></tr>
+    <tr><td>Design Vision</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-i">I</td><td class="raci-i">I</td></tr>
+    <tr><td>Architect Collaboration</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-c">C</td><td class="raci-i">I</td></tr>
+    <tr><td>Finish Selections</td><td class="raci-empty">—</td><td class="raci-a">A/R</td><td class="raci-c">C</td><td class="raci-i">I</td></tr>
+    <tr><td>Staging</td><td class="raci-i">I</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-i">I</td></tr>
+    <tr><td>Leasing / Airbnb Setup</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-i">I</td></tr>
+    <tr><td>Hospitality Activation</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-empty">—</td><td class="raci-i">I</td></tr>
+
+    <tr><td colspan="5" style="background:#3a3020; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c; padding:8px 12px;">CONSTRUCTION &amp; EXECUTION</td></tr>
+    <tr><td>Construction Schedule</td><td class="raci-i">I</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-i">I</td></tr>
+    <tr><td>Subcontractor Accountability</td><td class="raci-i">I</td><td class="raci-empty">—</td><td class="raci-a">A/R</td><td class="raci-c">C</td></tr>
+    <tr><td>Permits</td><td class="raci-i">I</td><td class="raci-empty">—</td><td class="raci-a">A/R</td><td class="raci-c">C</td></tr>
+    <tr><td>Inspections</td><td class="raci-i">I</td><td class="raci-empty">—</td><td class="raci-a">A/R</td><td class="raci-c">C</td></tr>
+    <tr><td>Procurement</td><td class="raci-i">I</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-c">C</td></tr>
+    <tr><td>QA/QC</td><td class="raci-i">I</td><td class="raci-c">C</td><td class="raci-a">A/R</td><td class="raci-i">I</td></tr>
+    <tr><td>Budget Variance Reporting</td><td class="raci-a">A</td><td class="raci-i">I</td><td class="raci-r">R</td><td class="raci-c">C</td></tr>
+    <tr><td>Draw Support</td><td class="raci-a">A</td><td class="raci-empty">—</td><td class="raci-r">R</td><td class="raci-c">C</td></tr>
+
+    <tr><td colspan="5" style="background:#3a3020; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c; padding:8px 12px;">COMMAND OPERATIONS</td></tr>
+    <tr><td>Executive Memo</td><td class="raci-i">I</td><td class="raci-i">I</td><td class="raci-i">I</td><td class="raci-a">A/R</td></tr>
+    <tr><td>Dashboards</td><td class="raci-i">I</td><td class="raci-i">I</td><td class="raci-c">C</td><td class="raci-a">A/R</td></tr>
+    <tr><td>Issue Routing</td><td class="raci-i">I</td><td class="raci-i">I</td><td class="raci-r">R</td><td class="raci-a">A</td></tr>
+
+    <tr><td colspan="5" style="background:#3a3020; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c; padding:8px 12px;">EXIT &amp; HARVEST</td></tr>
+    <tr><td>Exit Strategy</td><td class="raci-a">A/R</td><td class="raci-c">C</td><td class="raci-i">I</td><td class="raci-i">I</td></tr>
+  </tbody>
+</table>
+
+<div class="table-legend">
+  <span><strong>A</strong> = Accountable</span>
+  <span><strong>R</strong> = Responsible</span>
+  <span><strong>C</strong> = Consulted</span>
+  <span><strong>I</strong> = Informed</span>
+  <span><strong>—</strong> = Not involved</span>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION IV — WEEKLY COMMAND CENTER
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-IV" class="section-break">
+  <div class="section-label">Section IV</div>
+  <div class="section-title">Weekly Command Center</div>
+  <div class="section-desc">The operating rhythm that keeps the system in motion</div>
+</div>
+
+<p>Viceroy operates on a strict three-beat weekly rhythm. This rhythm is not optional. It is the mechanism by which all projects maintain visibility, all decisions get made on time, and no issue is allowed to age past seven days without resolution. Lyka owns and enforces this rhythm.</p>
+
+<div class="rule"></div>
+
+<h3>Thursday — Intelligence Collection</h3>
+<p><strong>Owner: Lyka</strong> — Deadline: Thursday 4:00 PM</p>
+<p>Every Thursday, Lyka reaches out to all project stakeholders and collects the status of every active project. This is the data-gathering phase — not the decision-making phase. Lyka is not editing or analyzing; Lyka is collecting raw, accurate status from the people doing the work.</p>
+
+<p><strong>Outreach targets:</strong> Wally · Crystal · Sam · Architect (if active) · Key vendors (if decisions pending) · Lenders (if draws or approvals pending) · Leasing/hospitality vendors (if activation in progress)</p>
+
+<p><strong>Required Thursday Update Format — every project, every week:</strong></p>
+<table>
+  <thead><tr><th>Field</th><th>Required Content</th></tr></thead>
+  <tbody>
+    <tr><td>Project Name</td><td>Full project name</td></tr>
+    <tr><td>Current Status</td><td>Green / Yellow / Red with one-line explanation</td></tr>
+    <tr><td>Open Issues</td><td>All unresolved issues by owner</td></tr>
+    <tr><td>Budget Variance</td><td>Current variance to approved budget</td></tr>
+    <tr><td>Schedule Status</td><td>On track / delayed — impact if delayed</td></tr>
+    <tr><td>Decisions Needed</td><td>All decisions required before Monday meeting</td></tr>
+    <tr><td>Next Week Target</td><td>What must be completed in next 7 days</td></tr>
+  </tbody>
+</table>
+
+<div class="rule"></div>
+
+<h3>Friday — Executive Memo</h3>
+<p><strong>Owner: Lyka</strong> — Deadline: Friday 1:00 PM</p>
+<p>The Friday Executive Memo is the single most important document in the weekly cycle. It converts raw Thursday data into a clean, decision-ready executive package. Every member of the leadership team receives the memo by 1:00 PM Friday — giving them the weekend to process and arrive Monday ready to make decisions, not gather information.</p>
+
+<p><strong>Friday memo contents:</strong></p>
+<ul>
+  <li>Executive summary — overall portfolio status in 3–5 sentences</li>
+  <li>Project scorecards — one per active project (see Section V template)</li>
+  <li>Risks — flagged items requiring attention before they escalate</li>
+  <li>Budget variances — any project over threshold</li>
+  <li>Capital items — lender updates, draw timing, investor items</li>
+  <li>Design items — decisions pending Crystal's input or approval</li>
+  <li>Construction items — critical path updates from Sam</li>
+  <li>Approvals needed — decision items requiring Wally sign-off</li>
+  <li>Action items by owner — who does what by when</li>
+</ul>
+
+<div class="rule"></div>
+
+<h3>Monday — Command Meeting</h3>
+<p><strong>Owner: Lyka</strong> — Duration: 60 minutes maximum</p>
+<p>The Monday Command Meeting is where the portfolio is run. It is not a status briefing — leadership already has the Friday memo. It is a decision meeting. Lyka chairs the meeting and enforces time discipline. No tangents, no storytelling, no emotional venting. Every minute is accountable to the agenda.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Segment</th>
+      <th>Owner</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Opening Executive Summary</td><td>Lyka</td><td>5 min</td></tr>
+    <tr><td>2</td><td>Project Review</td><td>Sam</td><td>20 min</td></tr>
+    <tr><td>3</td><td>Design / Asset Experience Review</td><td>Crystal</td><td>10 min</td></tr>
+    <tr><td>4</td><td>Capital / Executive Decisions</td><td>Wally</td><td>15 min</td></tr>
+    <tr><td>5</td><td>Action Lock</td><td>Lyka</td><td>10 min</td></tr>
+  </tbody>
+</table>
+
+<div class="doctrine">
+  <strong>Meeting Law</strong>
+  No storytelling. No emotional venting. No random issue dumping. Yes to decisions, accountability, deadlines, clarity.
+</div>
+
+<div class="rule"></div>
+
+<h3>Communication Law — Escalation Format</h3>
+<p>Every escalation that reaches leadership must include all seven components below. A problem without a recommendation is not an escalation — it is a complaint. Viceroy does not accept complaints. Viceroy accepts structured escalations.</p>
+
+<table>
+  <thead><tr><th>#</th><th>Component</th><th>What It Contains</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Project</td><td>Which project this belongs to</td></tr>
+    <tr><td>2</td><td>Problem</td><td>Clear, factual problem statement — no drama</td></tr>
+    <tr><td>3</td><td>Root Cause</td><td>Why the problem exists</td></tr>
+    <tr><td>4</td><td>Options</td><td>2–3 viable paths to resolution with implications</td></tr>
+    <tr><td>5</td><td>Recommendation</td><td>What the escalating party recommends — and why</td></tr>
+    <tr><td>6</td><td>Budget Impact</td><td>Dollar impact of each option</td></tr>
+    <tr><td>7</td><td>Schedule Impact</td><td>Timeline impact of each option</td></tr>
+    <tr><td>8</td><td>Decision Required</td><td>The specific decision that must be made</td></tr>
+  </tbody>
+</table>
+
+<div class="comm-example">
+  <div class="comm-bad">
+    <div class="comm-label">❌ Bad Escalation</div>
+    <div class="comm-text">"Hey we got an issue."</div>
+  </div>
+  <div class="comm-good">
+    <div class="comm-label">✓ Correct Escalation</div>
+    <div class="comm-text">Project: Pinebrook
+Problem: HVAC vendor missed install window.
+Root Cause: Vendor labor shortage.
+Options:
+  1. Wait 4 days — no additional cost.
+  2. Replace vendor at +$3,800.
+  3. Split scope at +$2,200.
+Recommendation: Split scope to preserve schedule.
+Budget Impact: +$2,200.
+Schedule Impact: 0–1 day.
+Decision Required: Approve Option 3.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION V — PROJECT DASHBOARDS
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-V" class="section-break">
+  <div class="section-label">Section V</div>
+  <div class="section-title">Project Dashboards</div>
+  <div class="section-desc">Printable templates for all project tracking functions</div>
+</div>
+
+<!-- 1. PROJECT SCORECARD -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">1 — Project Scorecard</div>
+    <div class="dashboard-card-version">Weekly / per project</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Project Name</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Project Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Current Phase</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Green &nbsp; ☐ Yellow &nbsp; ☐ Red</div></div>
+    <div class="dashboard-field"><div class="field-label">Completion %</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Budget Status</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Current Milestone</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Next Milestone</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Open Issues</div><div class="field-value" contenteditable="true" style="min-height:48px;"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Decision Needed</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+    <div class="dashboard-field"><div class="field-label">Schedule Status</div><div class="field-value" contenteditable="true">☐ On Track &nbsp; ☐ Delayed</div></div>
+    <div class="dashboard-field"><div class="field-label">Delay Cause (if any)</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+</div>
+
+<!-- 2. BUDGET TRACKER -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">2 — Budget Tracker</div>
+    <div class="dashboard-card-version">Updated weekly</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Original Budget</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Approved Changes</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Current Budget</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Actual Spend to Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Forecast to Complete</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Variance (+/−)</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Variance Cause</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Approval Status</div><div class="field-value" contenteditable="true">☐ Within authority &nbsp; ☐ Pending approval &nbsp; ☐ Approved</div></div>
+  </div>
+</div>
+
+<!-- 3. PERMIT TRACKER -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">3 — Permit Tracker</div>
+    <div class="dashboard-card-version">Owner: Sam / Lyka</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Project</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Permit Type</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Submitted Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Reviewer / Jurisdiction</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Pending &nbsp; ☐ Under Review &nbsp; ☐ Approved &nbsp; ☐ Correction Required</div></div>
+    <div class="dashboard-field"><div class="field-label">Correction Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Comments / Notes</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+    <div class="dashboard-field"><div class="field-label">Resubmission Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Expected Approval</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+</div>
+
+<!-- 4. INSPECTION TRACKER -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">4 — Inspection Tracker</div>
+    <div class="dashboard-card-version">Owner: Sam</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Project</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Inspection Type</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Scheduled Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Result</div><div class="field-value" contenteditable="true">☐ Pass &nbsp; ☐ Fail &nbsp; ☐ Pending</div></div>
+    <div class="dashboard-field full"><div class="field-label">Corrections Required</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+    <div class="dashboard-field"><div class="field-label">Correction Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Reinspection Date</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+</div>
+
+<!-- 5. PROCUREMENT TRACKER -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">5 — Procurement Tracker</div>
+    <div class="dashboard-card-version">Owner: Sam / Lyka</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Vendor</th>
+        <th>Order Date</th>
+        <th>ETA</th>
+        <th>Cost</th>
+        <th>Installed</th>
+        <th>Issue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 6. DRAW TRACKER -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">6 — Draw Tracker</div>
+    <div class="dashboard-card-version">Owner: Wally / Lyka</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Lender</th>
+        <th>Draw #</th>
+        <th>Requested</th>
+        <th>Submitted</th>
+        <th>Inspection ✓</th>
+        <th>Docs Pending</th>
+        <th>Funded Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>&nbsp;</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION VI — PROJECT LIFECYCLE SOP
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-VI" class="section-break">
+  <div class="section-label">Section VI</div>
+  <div class="section-title">Project Lifecycle SOP</div>
+  <div class="section-desc">The five-phase operating sequence: Acquire → Design → Build → Activate → Harvest</div>
+</div>
+
+<p>Every Viceroy project — regardless of size, type, or timeline — moves through five phases. Each phase has a defined owner, defined outputs, and a formal handoff to the next phase. No project advances without a completed handoff package. The handoff is not a conversation — it is a documented transfer of authority.</p>
+
+<div class="phase-block">
+  <div class="phase-num">PHASE 01</div>
+  <div class="phase-title">Acquire</div>
+  <div class="phase-owner">Owner: Wally</div>
+  <p>The acquisition phase converts a deal thesis into a closed asset. Wally owns this phase entirely — from sourcing through close. No construction, design, or activation work begins without a completed acquisition close and a signed handoff to Crystal.</p>
+  <h3 style="margin-top:16px;">Phase Outputs</h3>
+  <ul>
+    <li>Deal memo — thesis, market rationale, exit assumptions</li>
+    <li>Underwriting model — all-in cost, revenue projections, returns</li>
+    <li>Purchase agreement — executed and countersigned</li>
+    <li>Financing path — debt structure confirmed, lender engaged</li>
+    <li>Due diligence summary — title, inspections, zoning, encumbrances</li>
+    <li>Close checklist — all conditions cleared, funds confirmed</li>
+  </ul>
+  <p style="margin-top:12px;"><strong>Handoff trigger:</strong> Asset closed and funded → Design kickoff with Crystal.</p>
+</div>
+
+<div class="phase-block">
+  <div class="phase-num">PHASE 02</div>
+  <div class="phase-title">Design</div>
+  <div class="phase-owner">Owner: Crystal</div>
+  <p>The design phase converts the asset into a product with a defined experience. Crystal leads this phase — collaborating with the architect, making all selections, and defining the buyer or tenant experience before a single subcontractor is engaged. Design is resolved before construction begins — not during.</p>
+  <h3 style="margin-top:16px;">Phase Outputs</h3>
+  <ul>
+    <li>Design direction document — concept, positioning, target experience</li>
+    <li>Architect brief — scope, requirements, sequencing notes</li>
+    <li>Selections package — tile, flooring, paint, lighting, plumbing, cabinetry, appliances</li>
+    <li>Finish schedule — room-by-room selections with SKUs and vendors</li>
+    <li>Product positioning — how this asset competes in the market</li>
+    <li>Budget alignment confirmation — selections within approved cost parameters</li>
+  </ul>
+  <p style="margin-top:12px;"><strong>Handoff trigger:</strong> Selections finalized and architect-aligned → Sam begins construction mobilization.</p>
+</div>
+
+<div class="phase-block">
+  <div class="phase-num">PHASE 03</div>
+  <div class="phase-title">Build</div>
+  <div class="phase-owner">Owner: Sam</div>
+  <p>The build phase converts approved design into a completed asset. Sam commands this phase. No issue, change, or decision inside Sam's mandate requires Wally's involvement unless it exceeds the decision authority threshold or touches a capital, legal, or strategic item.</p>
+  <h3 style="margin-top:16px;">Phase Outputs</h3>
+  <ul>
+    <li>Construction schedule — milestones, sequencing, critical path</li>
+    <li>Subcontractor scopes — signed contracts for each trade</li>
+    <li>Inspection plan — all required inspections scheduled and tracked</li>
+    <li>Procurement log — all materials ordered and tracked</li>
+    <li>Weekly progress reports — submitted to Lyka every Thursday</li>
+    <li>Punchlist — final QA/QC list before handoff</li>
+    <li>Completion package — all permits closed, inspections passed, punchlist cleared</li>
+  </ul>
+  <p style="margin-top:12px;"><strong>Handoff trigger:</strong> Certificate of Occupancy + cleared punchlist → Crystal begins activation.</p>
+</div>
+
+<div class="phase-block">
+  <div class="phase-num">PHASE 04</div>
+  <div class="phase-title">Activate</div>
+  <div class="phase-owner">Owner: Crystal</div>
+  <p>The activation phase converts a construction-complete asset into a market-ready product. Crystal owns photography, staging, listing readiness, and hospitality setup. The asset does not list or lease until Crystal signs off. A beautiful project with a bad presentation is a missed premium — Crystal ensures the asset captures full market value at launch.</p>
+  <h3 style="margin-top:16px;">Phase Outputs</h3>
+  <ul>
+    <li>Staging complete — furniture, art, accessories installed and approved</li>
+    <li>Photography ready — asset shot by approved professional photographer</li>
+    <li>Airbnb / executive leasing setup — profile, pricing, policies, welcome materials</li>
+    <li>Hospitality standards documented — check-in, turnover, maintenance protocols</li>
+    <li>Listing readiness confirmation — all materials approved for distribution</li>
+  </ul>
+  <p style="margin-top:12px;"><strong>Handoff trigger:</strong> Listing-ready sign-off → Wally executes harvest strategy.</p>
+</div>
+
+<div class="phase-block">
+  <div class="phase-num">PHASE 05</div>
+  <div class="phase-title">Harvest</div>
+  <div class="phase-owner">Owner: Wally</div>
+  <p>The harvest phase extracts maximum value from the activated asset. This is Wally's phase. Every decision — whether to sell, refinance, hold, or execute a 1031 exchange — is made here. Wally coordinates with lenders, brokers, and investors to execute the optimal exit path.</p>
+  <h3 style="margin-top:16px;">Phase Outputs</h3>
+  <ul>
+    <li>Sell / refi / hold decision — documented with financial rationale</li>
+    <li>Broker strategy — listing broker engaged, price strategy set</li>
+    <li>Lender strategy — payoff, refi, or bridge path confirmed</li>
+    <li>Investor update — LP return calculation and distribution plan</li>
+    <li>Capital recycling plan — proceeds allocated to next acquisition</li>
+  </ul>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION VII — ACTIVE PROJECT STACK
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-VII" class="section-break">
+  <div class="section-label">Section VII</div>
+  <div class="section-title">Active Project Stack</div>
+  <div class="section-desc">Operating cards for all active Viceroy projects</div>
+</div>
+
+<p>Every active project carries a live operating card. The card is updated weekly by Lyka from Sam's Thursday intelligence submission. No project is discussed in Monday command without a current card.</p>
+
+<!-- SHERRELL -->
+<div class="project-card">
+  <div class="project-card-header">
+    <div class="project-card-name">Sherrell</div>
+    <div class="project-card-phase">Project Card</div>
+  </div>
+  <div class="project-card-body">
+    <div class="project-field"><div class="field-label">Current Phase</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Current Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Green &nbsp; ☐ Yellow &nbsp; ☐ Red</div></div>
+    <div class="project-field"><div class="field-label">Critical Path Item</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field span2"><div class="field-label">Open Decisions</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field"><div class="field-label">Budget Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field"><div class="field-label">Schedule Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field span2"><div class="field-label">Next 7 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field span2"><div class="field-label">Next 30 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+  </div>
+</div>
+
+<!-- PINEBROOK -->
+<div class="project-card">
+  <div class="project-card-header">
+    <div class="project-card-name">Pinebrook</div>
+    <div class="project-card-phase">Project Card</div>
+  </div>
+  <div class="project-card-body">
+    <div class="project-field"><div class="field-label">Current Phase</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Current Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Green &nbsp; ☐ Yellow &nbsp; ☐ Red</div></div>
+    <div class="project-field"><div class="field-label">Critical Path Item</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field span2"><div class="field-label">Open Decisions</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field"><div class="field-label">Budget Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field"><div class="field-label">Schedule Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field span2"><div class="field-label">Next 7 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field span2"><div class="field-label">Next 30 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+  </div>
+</div>
+
+<!-- MIRIAM -->
+<div class="project-card">
+  <div class="project-card-header">
+    <div class="project-card-name">Miriam</div>
+    <div class="project-card-phase">Project Card</div>
+  </div>
+  <div class="project-card-body">
+    <div class="project-field"><div class="field-label">Current Phase</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Current Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Green &nbsp; ☐ Yellow &nbsp; ☐ Red</div></div>
+    <div class="project-field"><div class="field-label">Critical Path Item</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field span2"><div class="field-label">Open Decisions</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field"><div class="field-label">Budget Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field"><div class="field-label">Schedule Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field span2"><div class="field-label">Next 7 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field span2"><div class="field-label">Next 30 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+  </div>
+</div>
+
+<!-- KAYRON -->
+<div class="project-card">
+  <div class="project-card-header">
+    <div class="project-card-name">Kayron / Aura</div>
+    <div class="project-card-phase">Project Card</div>
+  </div>
+  <div class="project-card-body">
+    <div class="project-field"><div class="field-label">Current Phase</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Current Owner</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Green &nbsp; ☐ Yellow &nbsp; ☐ Red</div></div>
+    <div class="project-field"><div class="field-label">Critical Path Item</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="project-field span2"><div class="field-label">Open Decisions</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field"><div class="field-label">Budget Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field"><div class="field-label">Schedule Risk</div><div class="field-value" contenteditable="true">☐ None &nbsp; ☐ Minor &nbsp; ☐ Major</div></div>
+    <div class="project-field span2"><div class="field-label">Next 7 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+    <div class="project-field span2"><div class="field-label">Next 30 Days</div><div class="field-value" contenteditable="true" style="min-height:32px;"></div></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION VIII — ROLE PLAYBOOKS
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-VIII" class="section-break">
+  <div class="section-label">Section VIII</div>
+  <div class="section-title">Role Playbooks</div>
+  <div class="section-desc">SOPs, checklists, and protocols by command function</div>
+</div>
+
+<!-- WALLY -->
+<h3>Wally — Chairman / CIO Playbook</h3>
+
+<h4>Acquisition Review Checklist</h4>
+<ul class="checklist">
+  <li>Deal memo drafted — thesis, comparables, market demand analysis</li>
+  <li>Underwriting complete — all-in cost, ARV, profit margin, IRR</li>
+  <li>Financing path identified — lender engaged, term sheet requested</li>
+  <li>Title search ordered — no encumbrances, liens, or title defects</li>
+  <li>Zoning confirmed — use is permitted, variances identified if any</li>
+  <li>Physical inspection complete — structural, mechanical, environmental</li>
+  <li>Purchase agreement reviewed by counsel</li>
+  <li>Capital stack confirmed — debt + equity defined and committed</li>
+  <li>Investor notification sent (if LP equity required)</li>
+  <li>Close checklist signed off — all conditions cleared</li>
+</ul>
+
+<h4>Capital Decision Checklist</h4>
+<ul class="checklist">
+  <li>Budget variance reviewed — cause identified, scope confirmed</li>
+  <li>Escalation format received — all 8 components present</li>
+  <li>Options evaluated — risk/reward of each path assessed</li>
+  <li>Schedule impact confirmed</li>
+  <li>Decision documented — written approval with amount and rationale</li>
+  <li>Lyka notified — decision logged and distributed</li>
+</ul>
+
+<h4>Lender Negotiation Checklist</h4>
+<ul class="checklist">
+  <li>Loan-to-cost and loan-to-value ratios confirmed</li>
+  <li>Draw schedule negotiated — aligned with construction milestones</li>
+  <li>Interest reserve confirmed — sufficient coverage through stabilization</li>
+  <li>Pre-payment terms reviewed — penalty and exit flexibility</li>
+  <li>Extension options confirmed — duration and conditions</li>
+  <li>Personal guarantee scope reviewed</li>
+  <li>Term sheet signed — all conditions documented</li>
+</ul>
+
+<h4>Exit Decision Checklist</h4>
+<ul class="checklist">
+  <li>Market comps pulled — current active and closed comparables</li>
+  <li>Hold period analysis — carrying cost vs. appreciation potential</li>
+  <li>Tax implications reviewed — ordinary income vs. capital gain</li>
+  <li>1031 exchange eligibility confirmed (if applicable)</li>
+  <li>Refinance analysis — DSCR, cash-out potential, rate environment</li>
+  <li>Broker selected — listing agreement drafted</li>
+  <li>Investor return calculated — LP waterfall confirmed</li>
+  <li>Exit memo distributed to leadership</li>
+</ul>
+
+<div class="rule"></div>
+
+<!-- CRYSTAL -->
+<h3>Crystal — Chief Design + Asset Experience Playbook</h3>
+
+<h4>Design Kickoff Checklist</h4>
+<ul class="checklist">
+  <li>Acquisition close confirmed — handoff received from Wally</li>
+  <li>As-built conditions reviewed — existing conditions documented</li>
+  <li>Target buyer/tenant profile defined — demographics, lifestyle, price point</li>
+  <li>Design concept established — mood board, references, positioning statement</li>
+  <li>Budget parameters confirmed with Wally — selections ceiling set</li>
+  <li>Architect briefed — design intent communicated</li>
+  <li>Project timeline understood — design phase deadline confirmed</li>
+</ul>
+
+<h4>Finish Selection Checklist</h4>
+<ul class="checklist">
+  <li>Flooring — material, color, dimension, supplier, SKU confirmed</li>
+  <li>Tile — all wet areas (bathrooms, kitchen, laundry) fully specified</li>
+  <li>Paint — all rooms with color codes, finish type, applicator confirmed</li>
+  <li>Lighting — all fixtures specified by room with supplier and SKU</li>
+  <li>Plumbing fixtures — faucets, shower systems, tubs, toilets specified</li>
+  <li>Cabinetry — style, finish, hardware, supplier confirmed</li>
+  <li>Appliances — all units specified, model numbers confirmed</li>
+  <li>Countertops — material, edge profile, supplier confirmed</li>
+  <li>Finish schedule compiled — room-by-room summary with SKUs</li>
+  <li>Budget check — all selections within approved parameters</li>
+</ul>
+
+<h4>Staging Readiness Checklist</h4>
+<ul class="checklist">
+  <li>Punchlist cleared — construction complete confirmed by Sam</li>
+  <li>Staging plan drafted — furniture layout per room</li>
+  <li>Furniture ordered and delivery confirmed</li>
+  <li>Art and accessories sourced</li>
+  <li>Staging installation complete</li>
+  <li>Photography brief prepared — shot list, angles, timing</li>
+  <li>Professional photographer scheduled</li>
+  <li>Photo shoot complete — images reviewed and approved</li>
+  <li>Listing package delivered to Wally</li>
+</ul>
+
+<h4>Airbnb / Executive Leasing Launch Checklist</h4>
+<ul class="checklist">
+  <li>Pricing strategy set — comp analysis complete</li>
+  <li>Platform profiles created and optimized</li>
+  <li>Welcome materials and guest guide prepared</li>
+  <li>Turnover protocol documented — cleaning, inspection, reset</li>
+  <li>Key management system confirmed</li>
+  <li>Smart locks or lockbox installed and tested</li>
+  <li>Photography live on platform</li>
+  <li>First booking confirmed</li>
+</ul>
+
+<div class="rule"></div>
+
+<!-- SAM -->
+<h3>Sam — Director of Development Playbook</h3>
+
+<h4>Project Kickoff Checklist</h4>
+<ul class="checklist">
+  <li>Design handoff received — finish schedule and selections package in hand</li>
+  <li>Scope of work defined — all trades identified</li>
+  <li>Construction schedule built — milestones and critical path documented</li>
+  <li>Permit applications submitted</li>
+  <li>Subcontractor bid packages issued</li>
+  <li>Subcontractor scopes and contracts executed</li>
+  <li>Site access confirmed — utilities located, temporary power arranged</li>
+  <li>Procurement log initialized — all materials identified and ordered</li>
+  <li>First weekly report submitted to Lyka</li>
+</ul>
+
+<h4>Subcontractor Onboarding Checklist</h4>
+<ul class="checklist">
+  <li>Scope of work executed — signed contract with clear deliverables</li>
+  <li>Certificate of Insurance received and confirmed current</li>
+  <li>W9 on file — submitted to Lyka</li>
+  <li>Start date confirmed — mobilization schedule agreed</li>
+  <li>Payment schedule agreed — milestone-based, not time-based</li>
+  <li>Quality standards briefed — finish specifications shared</li>
+  <li>Escalation protocol communicated — how to flag issues</li>
+</ul>
+
+<h4>Inspection Readiness Checklist</h4>
+<ul class="checklist">
+  <li>All required work for inspection phase complete</li>
+  <li>Inspector scheduled — confirmation received</li>
+  <li>Permit posted on site — accessible for inspector</li>
+  <li>All previous corrections cleared</li>
+  <li>Sam or field representative present during inspection</li>
+  <li>Inspection result logged — pass or corrections documented</li>
+  <li>Corrections assigned to owner with deadline</li>
+  <li>Reinspection scheduled (if required)</li>
+</ul>
+
+<h4>QA/QC Checklist</h4>
+<ul class="checklist">
+  <li>Framing — plumb, square, per plan</li>
+  <li>MEP rough-in — all mechanical, electrical, plumbing per code and plan</li>
+  <li>Insulation — type, R-value, coverage complete</li>
+  <li>Drywall — no pops, voids, or seam telegraphing</li>
+  <li>Paint — full coverage, no roller texture, no holidays</li>
+  <li>Tile — level, joints consistent, grout uniform, no lippage</li>
+  <li>Flooring — level, no gaps, transitions clean</li>
+  <li>Cabinetry — level, doors aligned, hardware secure</li>
+  <li>Fixtures — all installed and functioning</li>
+  <li>Final punchlist signed off</li>
+</ul>
+
+<h4>Construction Closeout Checklist</h4>
+<ul class="checklist">
+  <li>All inspections passed — permits closed</li>
+  <li>Punchlist 100% cleared</li>
+  <li>All subcontractor final invoices received and processed</li>
+  <li>Lien waivers collected — all subs and suppliers</li>
+  <li>As-built documentation compiled (where applicable)</li>
+  <li>Keys, codes, and access credentials transferred</li>
+  <li>Final photos taken — pre-staging construction complete condition</li>
+  <li>Handoff to Crystal initiated — completion package delivered</li>
+</ul>
+
+<div class="rule"></div>
+
+<!-- LYKA -->
+<h3>Lyka — Chief of Staff Playbook</h3>
+
+<h4>Thursday Intelligence Collection Checklist</h4>
+<ul class="checklist">
+  <li>Outreach sent to all project stakeholders by Thursday 10:00 AM</li>
+  <li>Wally update requested — capital items, approvals pending, investor items</li>
+  <li>Crystal update requested — design decisions, staging status, activation items</li>
+  <li>Sam update requested — all seven Thursday format fields per project</li>
+  <li>Architect update requested (if active permits or plans in progress)</li>
+  <li>Lender update requested (if draw or approval pending)</li>
+  <li>All responses collected by Thursday 4:00 PM</li>
+  <li>Missing responses chased by 3:00 PM — no gaps allowed</li>
+</ul>
+
+<h4>Friday Executive Memo Checklist</h4>
+<ul class="checklist">
+  <li>Executive summary drafted — portfolio status in 3–5 sentences</li>
+  <li>Project scorecards updated — one per active project</li>
+  <li>Risk flags identified — any item that could escalate next week</li>
+  <li>Budget variance section complete</li>
+  <li>Capital items section complete</li>
+  <li>Design items section complete</li>
+  <li>Construction items section complete</li>
+  <li>Approvals needed section complete — specific decisions by decision-maker</li>
+  <li>Action items compiled — owner, action, deadline for each</li>
+  <li>Memo distributed to all leadership by 1:00 PM Friday</li>
+</ul>
+
+<h4>Monday Command Meeting Checklist</h4>
+<ul class="checklist">
+  <li>Meeting agenda distributed by Friday 5:00 PM</li>
+  <li>Friday memo confirmed received by all attendees</li>
+  <li>Meeting link or room confirmed</li>
+  <li>All dashboards current — last updated with Thursday data</li>
+  <li>Decision items prepped — options and context ready for Wally</li>
+  <li>Agenda followed — time discipline enforced</li>
+  <li>Action lock complete — all actions assigned with deadlines</li>
+  <li>Meeting notes distributed within 2 hours of meeting close</li>
+</ul>
+
+<h4>Document Control Checklist</h4>
+<ul class="checklist">
+  <li>All executed contracts filed — per project, per entity</li>
+  <li>All COIs current — no expired certificates on file</li>
+  <li>All W9s on file — one per active vendor and subcontractor</li>
+  <li>Permit files current — all applications, approvals, and corrections filed</li>
+  <li>Inspection reports filed — per project, per inspection</li>
+  <li>Procurement log current — weekly update from Sam</li>
+  <li>Draw tracker current — all draws logged with dates and amounts</li>
+  <li>All invoices organized — submitted to accounting on schedule</li>
+</ul>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION IX — SCALE PLAYBOOK
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-IX" class="section-break">
+  <div class="section-label">Section IX</div>
+  <div class="section-title">Scale Playbook</div>
+  <div class="section-desc">From 4 projects to 10 projects to institutional platform</div>
+</div>
+
+<p>The transition from a developer to an institutional platform is not a function of more hustle. It is a function of better systems, cleaner command, and a founder who stays in the capital lane. The Viceroy Command Playbook is the instrument of that transition. It is designed for scale — not for comfort.</p>
+
+<div class="doctrine">
+  <strong>Scale Thesis</strong>
+  "The playbook you execute at four projects with the rigor of forty becomes the infrastructure that makes forty possible."
+</div>
+
+<div class="pillar-grid">
+  <div class="pillar">
+    <div class="pillar-num">01</div>
+    <div class="pillar-title">Founder Stays in Capital Lane</div>
+    <p>As project count scales, founder leverage multiplies only if the founder does not descend into operations. Every project that doesn't require Wally's operational attention is Wally's time returned to acquisitions, capital markets, and strategic relationships — the inputs that drive the next ten projects.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">02</div>
+    <div class="pillar-title">Sam Builds Field Command</div>
+    <p>At scale, Sam cannot manage every project personally. Sam must build a field command structure — project superintendents, site supervisors, and foremen — who operate under the same protocols and decision authority matrix defined in this playbook. Sam's job evolves from doing to commanding.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">03</div>
+    <div class="pillar-title">Crystal Standardizes the Product</div>
+    <p>Scale requires Crystal to convert bespoke design into a replicable design system. The Aura brand — the aesthetic standards, the finish palettes, the hospitality protocols — must be documented as a system that can be applied across ten, twenty, or fifty assets with consistent quality and diminishing design overhead per project.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">04</div>
+    <div class="pillar-title">Lyka Keeps Command Clean</div>
+    <p>At scale, the volume of information flowing through the command center increases proportionally. Lyka must build infrastructure — standardized reporting, automated reminders, dashboard systems — that keeps the executive team informed without drowning in data. The Friday memo becomes a portfolio report. The Monday meeting becomes a capital allocation session.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">05</div>
+    <div class="pillar-title">Dashboards Are Non-Negotiable</div>
+    <p>At ten projects, no leadership team can carry portfolio status in their heads. The dashboards defined in Section V become the single source of truth. Any project without a current dashboard is an invisible project — and invisible projects cause invisible losses. Dashboard discipline is the discipline that separates a portfolio company from a chaos shop.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">06</div>
+    <div class="pillar-title">No Project Moves Without Visibility</div>
+    <p>Every project in the portfolio must have a named owner, a current status, a defined budget, a schedule, open risks, and pending decisions logged at all times. A project that cannot answer these six questions in thirty seconds is a project that is out of command. Lyka enforces visibility. No exceptions.</p>
+  </div>
+</div>
+
+<h3>Scale Trajectory</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th>Project Count</th>
+      <th>Capital Deployed</th>
+      <th>Key Unlock</th>
+      <th>Platform Signal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Current</strong></td>
+      <td>4 projects</td>
+      <td>~$5M</td>
+      <td>Command architecture installed</td>
+      <td>Playbook executing</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 2</strong></td>
+      <td>10 projects</td>
+      <td>~$20M</td>
+      <td>Sam builds field command layer</td>
+      <td>Systems self-sustaining</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 3</strong></td>
+      <td>25+ projects</td>
+      <td>~$75M+</td>
+      <td>Institutional LP capital, first fund close</td>
+      <td>Platform attracts capital</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 4</strong></td>
+      <td>Institutional</td>
+      <td>$100M+</td>
+      <td>VZRY Intelligence data layer monetizes</td>
+      <td>Vertically integrated operator</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION X — APPENDIX TEMPLATES
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<div id="section-X" class="section-break">
+  <div class="section-label">Section X</div>
+  <div class="section-title">Appendix Templates</div>
+  <div class="section-desc">Official Viceroy forms for command operations</div>
+</div>
+
+<!-- 1. WEEKLY EXECUTIVE MEMO -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 1 — Weekly Executive Memo</div>
+VICEROY UNITED — WEEKLY EXECUTIVE MEMO
+Week Ending: ______________
+Prepared by: Lyka
+Distributed: Friday 1:00 PM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXECUTIVE SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[3–5 sentence portfolio status summary. Overall health, critical flags, wins.]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT SCORECARDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHERRELL    Status: ☐ Green ☐ Yellow ☐ Red   Owner: ___   Phase: ___
+            Milestone: _______________________________________________
+            Open Issue: ______________________________________________
+            Decision Needed: ________________________________________
+
+PINEBROOK   Status: ☐ Green ☐ Yellow ☐ Red   Owner: ___   Phase: ___
+            Milestone: _______________________________________________
+            Open Issue: ______________________________________________
+            Decision Needed: ________________________________________
+
+MIRIAM      Status: ☐ Green ☐ Yellow ☐ Red   Owner: ___   Phase: ___
+            Milestone: _______________________________________________
+            Open Issue: ______________________________________________
+            Decision Needed: ________________________________________
+
+KAYRON      Status: ☐ Green ☐ Yellow ☐ Red   Owner: ___   Phase: ___
+            Milestone: _______________________________________________
+            Open Issue: ______________________________________________
+            Decision Needed: ________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CAPITAL ITEMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Lender updates, draw timing, investor items, pending approvals]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESIGN ITEMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Decisions pending Crystal, selection deadlines, activation milestones]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONSTRUCTION ITEMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Sam's critical path items, inspection schedule, procurement flags]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+APPROVALS NEEDED — WALLY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. ___________________________________________________________________
+2. ___________________________________________________________________
+3. ___________________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION ITEMS — ALL OWNERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Owner     Action                                  Due Date
+Wally     ______________________________________  __________
+Crystal   ______________________________________  __________
+Sam       ______________________________________  __________
+Lyka      ______________________________________  __________</div>
+
+<!-- 2. ISSUE ESCALATION FORM -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 2 — Issue Escalation Form</div>
+VICEROY UNITED — ISSUE ESCALATION
+Date: ______________    Submitted by: ________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+___________________________________________________________________
+
+2. PROBLEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+___________________________________________________________________
+___________________________________________________________________
+
+3. ROOT CAUSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+___________________________________________________________________
+
+4. OPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Option 1: ___________________________________________  Cost: $______
+Option 2: ___________________________________________  Cost: $______
+Option 3: ___________________________________________  Cost: $______
+
+5. RECOMMENDATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Option ___    Rationale: ___________________________________________
+
+6. BUDGET IMPACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+$_________________ (+ over / − under approved budget)
+
+7. SCHEDULE IMPACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+___ days delay / No impact / Schedule recovered
+
+8. DECISION REQUIRED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Approve: ☐ Option 1  ☐ Option 2  ☐ Option 3   Decision-maker: _______
+Response required by: ______________</div>
+
+<!-- 3. PROJECT HANDOFF FORM -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 3 — Project Handoff Form (Acquire → Design)</div>
+VICEROY UNITED — PROJECT HANDOFF: ACQUIRE → DESIGN
+Date: ______________
+From: Wally    To: Crystal
+
+PROJECT: __________________________
+CLOSING DATE: ______________________
+ADDRESS: __________________________
+
+ACQUISITION SUMMARY
+All-In Purchase Price:  $________________
+Financing Structure:    $________________  (Debt)  +  $________________  (Equity)
+ARV Target:            $________________
+Profit Target:         $________________
+Exit Strategy:         ☐ Flip   ☐ Refi/Hold   ☐ STR   ☐ Executive Lease
+
+SCOPE SUMMARY
+[Key renovation or construction scope — high level]
+___________________________________________________________________
+___________________________________________________________________
+
+BUDGET PARAMETERS
+Total Renovation Budget:    $________________
+Design / Selections Budget: $________________
+Staging Budget:             $________________
+
+TIMELINE
+Construction Start Target:  ______________
+Completion Target:          ______________
+Activation Target:          ______________
+Exit / Launch Target:       ______________
+
+NOTES FOR CRYSTAL
+___________________________________________________________________
+___________________________________________________________________
+
+Wally Sign-off: ________________________   Date: ______________
+Crystal Acknowledgment: ________________   Date: ______________</div>
+
+<!-- 4. DESIGN HANDOFF -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 4 — Design Handoff Form (Design → Build)</div>
+VICEROY UNITED — PROJECT HANDOFF: DESIGN → BUILD
+Date: ______________
+From: Crystal    To: Sam
+
+PROJECT: __________________________
+DESIGN DIRECTION: _________________
+
+SELECTIONS COMPLETE:   ☐ Flooring  ☐ Tile  ☐ Paint  ☐ Lighting
+                       ☐ Plumbing  ☐ Cabinetry  ☐ Appliances
+                       ☐ Countertops  ☐ Hardware
+
+FINISH SCHEDULE ATTACHED:  ☐ Yes   ☐ No — ETA: ______________
+ARCHITECT PLANS APPROVED:  ☐ Yes   ☐ Pending — Notes: ________
+
+CRITICAL DESIGN NOTES FOR SAM
+[Items requiring field coordination, sequencing dependencies, or special install requirements]
+___________________________________________________________________
+___________________________________________________________________
+
+PROCUREMENT ITEMS CRYSTAL IS MANAGING (if any)
+___________________________________________________________________
+
+DESIGN DECISIONS STILL PENDING
+[If any — include deadlines and impact on construction schedule]
+___________________________________________________________________
+
+Crystal Sign-off: ______________________   Date: ______________
+Sam Acknowledgment: ____________________   Date: ______________</div>
+
+<!-- 5. CONSTRUCTION COMPLETION HANDOFF -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 5 — Construction Completion Handoff (Build → Activate)</div>
+VICEROY UNITED — PROJECT HANDOFF: BUILD → ACTIVATE
+Date: ______________
+From: Sam    To: Crystal
+
+PROJECT: __________________________
+COMPLETION DATE: __________________
+
+COMPLETION CONFIRMATION
+Certificate of Occupancy:   ☐ Issued   ☐ Pending
+All Permits Closed:         ☐ Yes      ☐ Pending items: ___________
+Punchlist Cleared:          ☐ 100%     ☐ Open items: _______________
+Final Photos Taken:         ☐ Yes      ☐ No
+Utilities Active:           ☐ Yes      ☐ Pending: __________________
+Keys / Access Transferred:  ☐ Yes      ☐ No
+
+KNOWN ITEMS FOR CRYSTAL'S ATTENTION
+[Issues, imperfections, or conditions Crystal should be aware of before staging]
+___________________________________________________________________
+___________________________________________________________________
+
+Sam Sign-off: __________________________   Date: ______________
+Crystal Acknowledgment: ________________   Date: ______________</div>
+
+<!-- 6. ACTIVATION HANDOFF -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 6 — Activation Handoff Form (Activate → Harvest)</div>
+VICEROY UNITED — PROJECT HANDOFF: ACTIVATE → HARVEST
+Date: ______________
+From: Crystal    To: Wally
+
+PROJECT: __________________________
+
+ACTIVATION STATUS
+Staging Complete:            ☐ Yes   ☐ No
+Photography Complete:        ☐ Yes   ☐ No — ETA: ______________
+Listing Package Ready:       ☐ Yes   ☐ No
+Platform Profiles Live:      ☐ Yes   ☐ No (Airbnb / STR)
+Hospitality Protocol Set:    ☐ Yes   ☐ No
+
+ASSET POSITIONING NOTES
+[Crystal's recommendation for how to position and price the asset in the market]
+___________________________________________________________________
+___________________________________________________________________
+
+COMPARABLE PROPERTIES IDENTIFIED
+___________________________________________________________________
+
+Crystal Sign-off: ______________________   Date: ______________
+Wally Acknowledgment: __________________   Date: ______________</div>
+
+<!-- 7. EXIT STRATEGY MEMO -->
+<div class="template-block" contenteditable="true" spellcheck="false">
+<div class="template-title">Template 7 — Exit Strategy Memo</div>
+VICEROY UNITED — EXIT STRATEGY MEMO
+Project: __________________________    Date: ______________
+Prepared by: Wally
+
+ASSET SUMMARY
+Address: __________________________
+Current Status: ___________________
+All-In Cost: $____________________
+Current Estimated Value: $__________
+
+EXIT PATH ANALYSIS
+         Option          ARV/Yield    Net Proceeds    Timeline    Tax Treatment
+  ☐ Sell (List)         $________    $___________    __ days     ___________
+  ☐ Sell (Off-Market)   $________    $___________    __ days     ___________
+  ☐ Cash-Out Refinance  $________    $___________    __ days     ___________
+  ☐ Hold / STR          $________    $___________    Ongoing     ___________
+  ☐ 1031 Exchange       $________    $___________    __ days     ___________
+
+SELECTED EXIT PATH:  ☐ Option above: ___________________
+
+RATIONALE
+___________________________________________________________________
+___________________________________________________________________
+
+CAPITAL RECYCLING PLAN
+Proceeds:          $________________
+Next Deployment:   $________________  to  ___________________________
+Investor Distribution (if applicable):  $_______________
+
+TIMELINE TO CLOSE / EXECUTE: ______________
+
+Approved by Wally: _____________________   Date: ______________</div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XI — LIVE PROJECT STATUS BOARD
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XI" class="section-break">
+  <div class="section-label">Section XI</div>
+  <div class="section-title">Live Project Status Board</div>
+  <div class="section-desc">Single-view portfolio dashboard — printed every Monday before command meeting</div>
+</div>
+
+<p>The Live Project Status Board is the single most important one-page document in the weekly operating cycle. Every Monday morning, Lyka prints this board. Every project is visible. Every status is current. Leadership walks into the command meeting already oriented — no time wasted getting up to speed.</p>
+
+<p>Green means executing on plan. Yellow means a risk is active and being managed. Red means a decision is required today. No project leaves a Monday meeting without a clear owner, a clear action, and a clear deadline assigned to every open item.</p>
+
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Viceroy Portfolio — Weekly Status Board</div>
+    <div class="dashboard-card-version">Updated every Monday · Owner: Lyka</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Phase</th>
+        <th>Owner</th>
+        <th>Status</th>
+        <th>% Complete</th>
+        <th>Budget Variance</th>
+        <th>Critical Path Item</th>
+        <th>Next Action</th>
+        <th>Decision Needed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sherrell</strong></td>
+        <td contenteditable="true"></td><td contenteditable="true"></td>
+        <td>☐ G &nbsp;☐ Y &nbsp;☐ R</td>
+        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td><strong>Pinebrook</strong></td>
+        <td contenteditable="true"></td><td contenteditable="true"></td>
+        <td>☐ G &nbsp;☐ Y &nbsp;☐ R</td>
+        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td><strong>Miriam</strong></td>
+        <td contenteditable="true"></td><td contenteditable="true"></td>
+        <td>☐ G &nbsp;☐ Y &nbsp;☐ R</td>
+        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td><strong>Kayron</strong></td>
+        <td contenteditable="true"></td><td contenteditable="true"></td>
+        <td>☐ G &nbsp;☐ Y &nbsp;☐ R</td>
+        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+      </tr>
+      <tr>
+        <td><strong>Pipeline 1</strong></td>
+        <td contenteditable="true"></td><td contenteditable="true"></td>
+        <td>☐ G &nbsp;☐ Y &nbsp;☐ R</td>
+        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:1px; background:var(--border-subtle); margin-top:1px;">
+    <div class="dashboard-field">
+      <div class="field-label">Total Projects Active</div>
+      <div class="field-value" contenteditable="true"></div>
+    </div>
+    <div class="dashboard-field">
+      <div class="field-label">Projects Green</div>
+      <div class="field-value" contenteditable="true"></div>
+    </div>
+    <div class="dashboard-field">
+      <div class="field-label">Projects Yellow / Red</div>
+      <div class="field-value" contenteditable="true"></div>
+    </div>
+    <div class="dashboard-field">
+      <div class="field-label">Open Decisions This Week</div>
+      <div class="field-value" contenteditable="true"></div>
+    </div>
+  </div>
+</div>
+
+<div class="callout">
+  <p><strong>Monday Law:</strong> No project leaves the command meeting without a named owner, a named action, and a named deadline for every open item on this board. Lyka reads back the action lock at the end of every meeting.</p>
+</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XII — SUBCONTRACTOR SCORECARD
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XII" class="section-break">
+  <div class="section-label">Section XII</div>
+  <div class="section-title">Subcontractor Scorecard</div>
+  <div class="section-desc">Performance rating system — completed by Sam at project closeout</div>
+</div>
+
+<p>Viceroy's ability to scale depends on a vetted, reliable subcontractor bench. Every subcontractor who completes work on a Viceroy project receives a scorecard rating at closeout. Over time, this data builds the most valuable operational asset in the construction arm: a ranked roster of proven performers — and a documented record of who never works on a Viceroy site again.</p>
+
+<p>Sam completes this scorecard within 72 hours of project completion. Lyka files it in the vendor database. Any sub scoring below 60 is flagged for review. Any sub scoring below 50 is removed from the approved vendor list without exception.</p>
+
+<h3>Scoring Rubric</h3>
+<table>
+  <thead>
+    <tr><th>Category</th><th>Weight</th><th>5 — Excellent</th><th>3 — Acceptable</th><th>1 — Unacceptable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Workmanship Quality</strong></td><td>30%</td><td>Zero defects, no punchlist items</td><td>Minor corrections required</td><td>Significant rework needed</td></tr>
+    <tr><td><strong>Schedule Adherence</strong></td><td>25%</td><td>On time or early, every milestone</td><td>Minor delays, communicated</td><td>Missed milestones, no warning</td></tr>
+    <tr><td><strong>Communication</strong></td><td>20%</td><td>Proactive, clear, uses escalation format</td><td>Responsive when contacted</td><td>Unresponsive, causes surprises</td></tr>
+    <tr><td><strong>Cost Discipline</strong></td><td>15%</td><td>No change orders, on budget</td><td>Minor variances, documented</td><td>Unauthorized costs, disputes</td></tr>
+    <tr><td><strong>Site Professionalism</strong></td><td>10%</td><td>Clean site, respectful, safe</td><td>Acceptable conduct</td><td>Safety issues or complaints</td></tr>
+  </tbody>
+</table>
+
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Subcontractor Scorecard</div>
+    <div class="dashboard-card-version">Completed by Sam within 72hrs of closeout</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Subcontractor Name</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Trade / Scope</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Project</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Date of Scorecard</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Workmanship Quality (×3.0)</div><div class="field-value" contenteditable="true">Score: ___ / 5</div></div>
+    <div class="dashboard-field"><div class="field-label">Schedule Adherence (×2.5)</div><div class="field-value" contenteditable="true">Score: ___ / 5</div></div>
+    <div class="dashboard-field"><div class="field-label">Communication (×2.0)</div><div class="field-value" contenteditable="true">Score: ___ / 5</div></div>
+    <div class="dashboard-field"><div class="field-label">Cost Discipline (×1.5)</div><div class="field-value" contenteditable="true">Score: ___ / 5</div></div>
+    <div class="dashboard-field"><div class="field-label">Site Professionalism (×1.0)</div><div class="field-value" contenteditable="true">Score: ___ / 5</div></div>
+    <div class="dashboard-field"><div class="field-label">Weighted Total Score</div><div class="field-value" contenteditable="true">___ / 100</div></div>
+    <div class="dashboard-field full"><div class="field-label">Notable Issues or Commendations</div><div class="field-value" contenteditable="true" style="min-height:48px;"></div></div>
+    <div class="dashboard-field"><div class="field-label">Approved for Future Use?</div><div class="field-value" contenteditable="true">☐ Yes — Preferred &nbsp; ☐ Yes — Conditional &nbsp; ☐ No</div></div>
+    <div class="dashboard-field"><div class="field-label">Scored by</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+</div>
+
+<h3>Vendor Status Thresholds</h3>
+<table>
+  <thead><tr><th>Score Range</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><strong>85–100</strong></td><td style="color:var(--gold);">⭐ Preferred Vendor</td><td>First call on all future scopes in their trade</td></tr>
+    <tr><td><strong>70–84</strong></td><td>✓ Approved Vendor</td><td>Standard bidder on future projects</td></tr>
+    <tr><td><strong>60–69</strong></td><td>⚠ Conditional</td><td>Use only if no preferred/approved available — monitor closely</td></tr>
+    <tr><td><strong>50–59</strong></td><td>🚩 Under Review</td><td>Sam reviews with Wally before any future use</td></tr>
+    <tr><td><strong>Below 50</strong></td><td>✗ Removed</td><td>Off approved list permanently — documented in vendor database</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XIII — CHANGE ORDER LOG
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XIII" class="section-break">
+  <div class="section-label">Section XIII</div>
+  <div class="section-title">Change Order Log</div>
+  <div class="section-desc">Every budget change documented, approved, and tracked — no exceptions</div>
+</div>
+
+<p>Undocumented change orders are the single most common cause of budget overruns on development projects. The Viceroy Change Order Log eliminates this entirely. Every change to scope or budget — regardless of amount — is logged before execution. No verbal approvals. No retroactive paperwork. The log is the record.</p>
+
+<p>Sam initiates every change order. Lyka logs it. Approval follows the Decision Authority Matrix from Section II. The running budget variance on every project dashboard is the sum of all approved change orders against the original budget. There are no surprises — only documented decisions.</p>
+
+<div class="doctrine">
+  <strong>Change Order Law</strong>
+  "If it changed scope or budget and it isn't in the log, it didn't happen — and the person who authorized it verbally owns the variance personally."
+</div>
+
+<h3>Change Order Form</h3>
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Change Order</div>
+    <div class="dashboard-card-version">CO# _______ · Project: _____________</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Project</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Change Order Number</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Date Initiated</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Initiated By</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Description of Change</div><div class="field-value" contenteditable="true" style="min-height:48px;"></div></div>
+    <div class="dashboard-field full"><div class="field-label">Reason / Root Cause</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+    <div class="dashboard-field"><div class="field-label">Dollar Impact</div><div class="field-value" contenteditable="true">+ / − $</div></div>
+    <div class="dashboard-field"><div class="field-label">Schedule Impact</div><div class="field-value" contenteditable="true">___ days &nbsp; ☐ None</div></div>
+    <div class="dashboard-field"><div class="field-label">Subcontractor / Vendor</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Authority Level Required</div><div class="field-value" contenteditable="true">☐ Green ☐ Yellow ☐ Orange ☐ Red</div></div>
+    <div class="dashboard-field"><div class="field-label">Approved By</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Approval Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Status</div><div class="field-value" contenteditable="true">☐ Pending &nbsp; ☐ Approved &nbsp; ☐ Rejected</div></div>
+    <div class="dashboard-field"><div class="field-label">Logged in Budget Tracker</div><div class="field-value" contenteditable="true">☐ Yes — Date: ___________</div></div>
+  </div>
+</div>
+
+<h3>Running Change Order Log — Per Project</h3>
+<table>
+  <thead>
+    <tr>
+      <th>CO#</th>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Sched. Impact</th>
+      <th>Approved By</th>
+      <th>Status</th>
+      <th>Cumulative Variance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>001</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>002</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>003</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>004</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>005</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td colspan="7" style="text-align:right; font-weight:700; color:var(--gold); padding-right:12px;">Total Variance to Original Budget</td><td style="font-weight:700; color:var(--gold);">$</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XIV — ACQUISITION PIPELINE TRACKER
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XIV" class="section-break">
+  <div class="section-label">Section XIV</div>
+  <div class="section-title">Acquisition Pipeline Tracker</div>
+  <div class="section-desc">Full-funnel deal visibility from first look to closed asset</div>
+</div>
+
+<p>Wally's acquisition pipeline is the engine that feeds the entire platform. Without a visible, structured pipeline, deals fall through gaps, follow-up dies, and capital deployment slows. The Acquisition Pipeline Tracker gives Wally — and the full leadership team — a live view of every deal in motion, its stage, its probability, and the next required action.</p>
+
+<p>Lyka updates this tracker weekly from Wally's Thursday intelligence submission. Every deal in the pipeline has a named stage, a decision deadline, and a clear next action. No deal sits dormant without a reason.</p>
+
+<h3>Pipeline Stages</h3>
+<table>
+  <thead><tr><th>Stage</th><th>Definition</th><th>Owner</th><th>Exit Criteria</th></tr></thead>
+  <tbody>
+    <tr><td><strong>01 — Identified</strong></td><td>Deal sourced, preliminary review complete</td><td>Wally</td><td>Deal memo initiated</td></tr>
+    <tr><td><strong>02 — Analyzing</strong></td><td>Underwriting in progress, comps pulled</td><td>Wally</td><td>Go/No-Go decision made</td></tr>
+    <tr><td><strong>03 — Engaged</strong></td><td>Seller/broker contacted, relationship active</td><td>Wally</td><td>LOI or offer submitted</td></tr>
+    <tr><td><strong>04 — Under Contract</strong></td><td>PSA executed, due diligence period active</td><td>Wally</td><td>Due diligence cleared</td></tr>
+    <tr><td><strong>05 — Financing</strong></td><td>Lender engaged, capital stack being assembled</td><td>Wally</td><td>Loan committed</td></tr>
+    <tr><td><strong>06 — Closing</strong></td><td>All conditions cleared, closing scheduled</td><td>Wally</td><td>Funded and closed</td></tr>
+    <tr><td><strong>Dead</strong></td><td>Deal killed — documented with reason</td><td>Wally</td><td>Archived with kill reason</td></tr>
+  </tbody>
+</table>
+
+<h3>Pipeline Dashboard</h3>
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Acquisition Pipeline</div>
+    <div class="dashboard-card-version">Updated weekly · Owner: Wally / Lyka</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Market</th>
+        <th>Stage</th>
+        <th>Est. Purchase</th>
+        <th>Est. ARV</th>
+        <th>Est. Profit</th>
+        <th>Probability</th>
+        <th>Decision Deadline</th>
+        <th>Next Action</th>
+        <th>Kill Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐ G ☐ Y ☐ R</td></tr>
+      <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐ G ☐ Y ☐ R</td></tr>
+      <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐ G ☐ Y ☐ R</td></tr>
+      <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐ G ☐ Y ☐ R</td></tr>
+      <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐ G ☐ Y ☐ R</td></tr>
+    </tbody>
+  </table>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:1px; background:var(--border-subtle); margin-top:1px;">
+    <div class="dashboard-field"><div class="field-label">Deals in Pipeline</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Total Est. Capital Required</div><div class="field-value" contenteditable="true">$</div></div>
+    <div class="dashboard-field"><div class="field-label">Total Est. Profit at Exit</div><div class="field-value" contenteditable="true">$</div></div>
+    <div class="dashboard-field"><div class="field-label">Expected Closes This Quarter</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XV — DRAW SCHEDULE TEMPLATE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XV" class="section-break">
+  <div class="section-label">Section XV</div>
+  <div class="section-title">Draw Schedule Template</div>
+  <div class="section-desc">Milestone-based draw calendar — aligned with lender and construction sequencing</div>
+</div>
+
+<p>Construction lenders release capital in draws tied to verified milestones. A well-structured draw schedule does three things: it keeps cash flowing to the project, it demonstrates professionalism to the lender, and it forces construction sequencing discipline. The draw schedule is built at project kickoff and submitted to the lender with the initial loan package. Sam owns milestone completion. Wally owns draw submission. Lyka tracks draw status.</p>
+
+<div class="doctrine">
+  <strong>Draw Law</strong>
+  "Cash flow is the life of every project. Draw requests go out the same week the milestone is completed — never held, never delayed. A funded draw sitting uninitiated is capital left on the table."
+</div>
+
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Project Draw Schedule</div>
+    <div class="dashboard-card-version">Built at kickoff · Submitted with loan package</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Project</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Lender</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Total Loan Amount</div><div class="field-value" contenteditable="true">$</div></div>
+    <div class="dashboard-field"><div class="field-label">Construction Start Date</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Expected Completion</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Number of Draws</div><div class="field-value" contenteditable="true"></div></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Draw #</th>
+        <th>Milestone</th>
+        <th>% of Loan</th>
+        <th>Draw Amount</th>
+        <th>Target Date</th>
+        <th>Inspection Required</th>
+        <th>Docs Required</th>
+        <th>Submitted</th>
+        <th>Funded Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Foundation / Demo Complete</td><td>15%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>Photos + receipts</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>2</td><td>Framing + Rough MEP</td><td>25%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>Inspection report</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>3</td><td>Mechanical / Electrical / Plumbing Rough-In</td><td>20%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>Permit card</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>4</td><td>Drywall + Insulation Complete</td><td>15%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>Photos</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>5</td><td>Finishes + Fixtures</td><td>15%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>Lien waivers</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>6</td><td>Final / CO Issued</td><td>10%</td><td>$</td><td contenteditable="true"></td><td>☐ Yes</td><td>CO + final lien waivers</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr>
+        <td colspan="3" style="text-align:right; font-weight:700; color:var(--gold);">Total</td>
+        <td style="font-weight:700; color:var(--gold);">100% · $</td>
+        <td colspan="6"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Draw Request Checklist</h3>
+<p>Every draw submission package must include the following before Wally submits to lender:</p>
+<ul class="checklist">
+  <li>Draw request form completed — amount, milestone, draw number</li>
+  <li>Lender inspection scheduled and confirmed (if required)</li>
+  <li>Inspection report received and attached</li>
+  <li>Photographs of completed milestone work — date-stamped</li>
+  <li>Subcontractor invoices for work completed in this draw period</li>
+  <li>Conditional lien waivers from all subs paid in this draw</li>
+  <li>Permit card photos showing passed inspections (if applicable)</li>
+  <li>Budget-to-actual summary current through this draw</li>
+  <li>Lyka confirms all docs organized and submitted to Wally for review</li>
+  <li>Wally reviews package and authorizes submission to lender</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XVI — INVESTOR UPDATE TEMPLATE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XVI" class="section-break">
+  <div class="section-label">Section XVI</div>
+  <div class="section-title">Investor Update Template</div>
+  <div class="section-desc">Quarterly LP communication — builds trust, protects relationships, enables future raises</div>
+</div>
+
+<p>Investor relationships are capital relationships. The quality of communication between capital events determines whether LPs re-invest, refer others, and increase their commitments. Viceroy sends a structured quarterly investor update to every active LP — whether the news is good or requires explanation. Silence is the fastest way to destroy an investor relationship.</p>
+
+<p>Wally drafts and sends every investor update. Lyka compiles the data inputs from project dashboards. Updates go out within the first two weeks of each quarter covering the prior quarter's performance.</p>
+
+<div class="doctrine">
+  <strong>Investor Communication Law</strong>
+  "Investors do not expect perfection. They expect transparency, competence, and respect for their capital. A well-written update during a difficult quarter builds more trust than silence during a good one."
+</div>
+
+<div class="template-block" contenteditable="true" spellcheck="false"><div class="template-title">Template — Quarterly Investor Update</div>
+[VTI GROWTH INC. / VICEROY UNITED]
+INVESTOR UPDATE — Q___ 20___
+Prepared by: Wally
+Distribution: [LP Name(s)]
+Date: _______________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PORTFOLIO SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Active Projects:          ___
+Capital Deployed (Total): $___________
+Projected Portfolio ARV:  $___________
+Projected Net Return:     $___________
+Expected Exit Timeline:   _______________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+YOUR INVESTMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Capital Invested:         $___________
+Project(s):               _______________
+Current Project Status:   _______________
+Projected Return:         $___________  (___% ROI)
+Projected Distribution:   _______________
+Status:                   ☐ On Track  ☐ Delayed  ☐ Ahead of Schedule
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT UPDATES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[PROJECT NAME]
+Phase:         _______________
+Status:        _______________
+This Quarter:  [What was accomplished]
+Next Quarter:  [What comes next]
+Budget:        ☐ On Budget  ☐ Variance: $_________ (Cause: _________)
+Timeline:      ☐ On Track   ☐ Variance: ___ days   (Cause: _________)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CAPITAL ACTIVITY THIS QUARTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Draws Completed:          ___  ($_________ funded)
+New Acquisitions:         ___
+Exits / Dispositions:     ___  ($_________ distributed)
+Distributions Paid:       $___________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LOOKING AHEAD — NEXT QUARTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[2–3 sentences on pipeline, upcoming milestones, and capital plans]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FROM WALLY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Personal note — 3–5 sentences. Direct, honest, forward-looking.]
+
+Questions: [Wally direct contact]
+Next Update: [Date of next quarterly update]
+
+VTI Growth Inc. · Viceroy United · Confidential — For Addressee Only</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XVII — VENDOR & SUB DATABASE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XVII" class="section-break">
+  <div class="section-label">Section XVII</div>
+  <div class="section-title">Vendor &amp; Subcontractor Database</div>
+  <div class="section-desc">Master roster — maintained by Lyka, scored by Sam, approved by Wally</div>
+</div>
+
+<p>The vendor database is Viceroy's operational memory. It eliminates the single biggest time waste in construction management: finding reliable trades from scratch on every project. A maintained, scored database means Sam can mobilize a full project team in 48 hours instead of two weeks. At scale, this bench becomes a genuine competitive advantage.</p>
+
+<p>Every vendor who completes a Viceroy project is entered into the database. COI expiry dates are tracked and Lyka sends renewal reminders 30 days before expiration. No expired COI ever makes it to a Viceroy job site.</p>
+
+<h3>Database Fields</h3>
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <div class="dashboard-card-title">Vendor / Subcontractor Record</div>
+    <div class="dashboard-card-version">Owner: Lyka — Updated after every project</div>
+  </div>
+  <div class="dashboard-fields">
+    <div class="dashboard-field"><div class="field-label">Company Name</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Primary Contact</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Trade / Scope</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Phone / Email</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">License Number</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">License Expiry</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">COI on File</div><div class="field-value" contenteditable="true">☐ Yes — Expiry: ___________  ☐ No</div></div>
+    <div class="dashboard-field"><div class="field-label">W9 on File</div><div class="field-value" contenteditable="true">☐ Yes  ☐ No</div></div>
+    <div class="dashboard-field"><div class="field-label">Projects Completed</div><div class="field-value" contenteditable="true"></div></div>
+    <div class="dashboard-field"><div class="field-label">Average Scorecard Rating</div><div class="field-value" contenteditable="true">___ / 100</div></div>
+    <div class="dashboard-field"><div class="field-label">Typical Scope Size</div><div class="field-value" contenteditable="true">$</div></div>
+    <div class="dashboard-field"><div class="field-label">Vendor Status</div><div class="field-value" contenteditable="true">☐ Preferred &nbsp; ☐ Approved &nbsp; ☐ Conditional &nbsp; ☐ Removed</div></div>
+    <div class="dashboard-field full"><div class="field-label">Notes / Known Issues</div><div class="field-value" contenteditable="true" style="min-height:36px;"></div></div>
+  </div>
+</div>
+
+<h3>Master Vendor Roster — By Trade</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Trade</th>
+      <th>Company</th>
+      <th>Contact</th>
+      <th>COI Expiry</th>
+      <th>W9</th>
+      <th>Score</th>
+      <th>Status</th>
+      <th>Last Used</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>General / GC</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Framing</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Electrical</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Plumbing</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>HVAC</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Roofing</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Tile / Flooring</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Paint</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Cabinetry</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Landscaping</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Concrete / Foundation</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Staging / Furnishing</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Photography</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Attorney — RE</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    <tr><td>Lender / HML</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td>☐</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XVIII — NEW PROJECT ONBOARDING PACKET
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XVIII" class="section-break">
+  <div class="section-label">Section XVIII</div>
+  <div class="section-title">New Project Onboarding Packet</div>
+  <div class="section-desc">Auto-triggered at close — simultaneous handoff to Crystal, Sam, and Lyka</div>
+</div>
+
+<p>Every new acquisition triggers the same onboarding sequence — every time, without exception. The moment Wally confirms close, Lyka initiates the onboarding packet. Crystal receives her design kickoff brief. Sam receives the construction context brief. Lyka initializes all dashboards, creates the project file, and opens the command center for that project. No project enters the portfolio without a complete onboarding packet executed within 48 hours of close.</p>
+
+<p>This is how Viceroy eliminates the chaos that typically follows a new acquisition — the two weeks of confusion, missed handoffs, and duplicated questions. The packet replaces all of that with a single structured activation.</p>
+
+<div class="doctrine">
+  <strong>Onboarding Law</strong>
+  "A project without a packet is a project without a command structure. Every asset Viceroy owns has a file, a dashboard, an owner, and a timeline — within 48 hours of close."
+</div>
+
+<h3>Onboarding Trigger Checklist — Lyka</h3>
+<ul class="checklist">
+  <li>Closing confirmation received from Wally — date and time noted</li>
+  <li>Project folder created in document system — named and organized</li>
+  <li>Project Scorecard initialized — all fields populated from deal memo</li>
+  <li>Budget Tracker initialized — original budget from underwriting entered</li>
+  <li>Permit Tracker created — jurisdiction confirmed, permit types identified</li>
+  <li>Procurement Tracker created — blank, ready for Sam's input</li>
+  <li>Draw Tracker created — lender confirmed, draw schedule requested from Wally</li>
+  <li>Change Order Log initialized — CO #001 field ready</li>
+  <li>Crystal Design Kickoff Brief sent — within 24hrs of close</li>
+  <li>Sam Construction Context Brief sent — within 24hrs of close</li>
+  <li>Project added to Live Status Board — status set to Phase 1 / Acquire</li>
+  <li>Project added to next Friday Executive Memo</li>
+  <li>First Thursday intelligence collection scheduled for new project</li>
+</ul>
+
+<h3>Crystal — Design Kickoff Brief</h3>
+<div class="template-block" contenteditable="true" spellcheck="false"><div class="template-title">Auto-Generated at Close · Sent by Lyka to Crystal</div>
+PROJECT DESIGN KICKOFF BRIEF
+Project:          _______________  |  Closed: _______________
+Address:          _______________________________________________
+Purchase Price:   $___________     |  ARV Target: $___________
+Renovation Budget: $___________    |  Exit Strategy: _______________
+
+PROPERTY SUMMARY
+[From deal memo — key physical characteristics, condition notes, size]
+_________________________________________________________________
+
+DESIGN PARAMETERS
+Target Buyer / Tenant:    _______________________________________________
+Price Point Positioning:  _______________________________________________
+Budget for Selections:    $___________
+Staging Budget:           $___________
+Key Design Constraints:   _______________________________________________
+
+TIMELINE
+Construction Start Target: _______________
+Completion Target:         _______________
+Activation Target:         _______________
+
+WALLY'S NOTES FOR CRYSTAL
+_________________________________________________________________
+
+Design Kickoff Meeting Target: Within 7 days of this brief.
+Design Package Due to Sam:     _______________ </div>
+
+<h3>Sam — Construction Context Brief</h3>
+<div class="template-block" contenteditable="true" spellcheck="false"><div class="template-title">Auto-Generated at Close · Sent by Lyka to Sam</div>
+PROJECT CONSTRUCTION CONTEXT BRIEF
+Project:          _______________  |  Closed: _______________
+Address:          _______________________________________________
+Renovation Budget: $___________   |  Construction Start Target: _______________
+
+SCOPE SUMMARY
+[From deal memo and inspection — key renovation items, known issues]
+_________________________________________________________________
+_________________________________________________________________
+
+KNOWN CONDITIONS
+Structural concerns:   _______________________________________________
+MEP condition:         _______________________________________________
+Permit requirements:   _______________________________________________
+HOA restrictions:      _______________________________________________
+Special conditions:    _______________________________________________
+
+LENDER DRAW REQUIREMENTS
+Lender:                _______________
+Draw inspector:        _______________
+Draw schedule:         [Attach from Wally when available]
+
+TIMELINE
+Design package from Crystal expected: _______________
+Construction mobilization target:     _______________
+Substantial completion target:        _______________
+
+Sam's first site walkthrough: Within 5 days of this brief.
+First Thursday update due:    _______________ </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SECTION XIX — MONDAY MEETING MINUTES TEMPLATE
+══════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+<div id="section-XIX" class="section-break">
+  <div class="section-label">Section XIX</div>
+  <div class="section-title">Monday Meeting Minutes</div>
+  <div class="section-desc">Structured notes that convert decisions into action items — distributed within 2 hours</div>
+</div>
+
+<p>The Monday Command Meeting is only as valuable as the accountability it creates. A meeting without documented action items is a conversation — not a command decision. Lyka completes the meeting minutes in real time during the meeting using this template, and distributes them to all attendees within two hours of close. Every action item has a name and a deadline. No exceptions.</p>
+
+<p>The meeting minutes feed directly into Thursday's intelligence collection — Lyka checks every open action item from the prior Monday when collecting Thursday updates. This creates a closed accountability loop: decisions made Monday, tracked Thursday, reported Friday, reviewed the following Monday.</p>
+
+<div class="template-block" contenteditable="true" spellcheck="false"><div class="template-title">Template — Monday Command Meeting Minutes</div>
+VICEROY UNITED — MONDAY COMMAND MEETING
+Date: _______________   Start: _______   End: _______
+Present: ☐ Wally  ☐ Crystal  ☐ Sam  ☐ Lyka  Other: _______________
+Facilitated by: Lyka
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEGMENT 1 — EXECUTIVE SUMMARY (Lyka · 5 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Portfolio Status:  ☐ Green  ☐ Yellow  ☐ Red
+Summary Notes:
+_______________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEGMENT 2 — PROJECT REVIEW (Sam · 20 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sherrell:   Status _____  Key Update: ______________________________
+Pinebrook:  Status _____  Key Update: ______________________________
+Miriam:     Status _____  Key Update: ______________________________
+Kayron:     Status _____  Key Update: ______________________________
+
+Construction Decisions Made:
+1. _______________________________________________________________
+2. _______________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEGMENT 3 — DESIGN / ASSET EXPERIENCE (Crystal · 10 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Design Updates:
+_______________________________________________________________
+Design Decisions Made:
+1. _______________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEGMENT 4 — CAPITAL / EXECUTIVE DECISIONS (Wally · 15 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Capital Decisions Made:
+1. _______________________________________________________________
+2. _______________________________________________________________
+Pipeline Updates:
+_______________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEGMENT 5 — ACTION LOCK (Lyka · 10 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Owner    Action                                         Due Date
+Wally    _____________________________________________  __________
+Wally    _____________________________________________  __________
+Crystal  _____________________________________________  __________
+Crystal  _____________________________________________  __________
+Sam      _____________________________________________  __________
+Sam      _____________________________________________  __________
+Lyka     _____________________________________________  __________
+Lyka     _____________________________________________  __________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CARRY-FORWARD FROM LAST WEEK — STATUS CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Action                           Owner    Due      Status
+________________________________ _______  _______  ☐ Done ☐ Open ☐ Blocked
+________________________________ _______  _______  ☐ Done ☐ Open ☐ Blocked
+________________________________ _______  _______  ☐ Done ☐ Open ☐ Blocked
+
+Minutes distributed by: Lyka  |  Distribution deadline: 2hrs post-meeting
+Next meeting: _______________</div>
+
+</div>
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div>
+    <strong>The Viceroy Command Playbook</strong> — Version 2.0<br>
+    VTI Growth Inc. / Viceroy United — Internal Use Only
+  </div>
+  <div style="text-align:right;">
+    Acquire · Design · Build · Activate · Harvest · Repeat
+  </div>
+</div>
+
+</div><!-- end #pw-document -->
+
+<script>
+  // ── PASSWORD ──────────────────────────────────────────────────────────
+  document.getElementById('pw-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  window.addEventListener('load', function() {
+    document.getElementById('pw-input').focus();
+    addScrollHints();
+    setNavToggleIcon();
+  });
+
+  function addScrollHints() {
+    if (window.innerWidth > 768) return;
+    document.querySelectorAll('table').forEach(function(t) {
+      if (!t.previousElementSibling || !t.previousElementSibling.classList.contains('table-scroll-hint')) {
+        var hint = document.createElement('div');
+        hint.className = 'table-scroll-hint';
+        hint.textContent = '← scroll →';
+        t.parentNode.insertBefore(hint, t);
+      }
+    });
+  }
+
+  function checkPassword() {
+    var input   = document.getElementById('pw-input').value;
+    var correct = 'Unitedwebuild';
+    var errorEl = document.getElementById('pw-error');
+    var inputEl = document.getElementById('pw-input');
+
+    if (input === correct) {
+      document.getElementById('pw-gate').classList.add('hidden');
+      document.getElementById('pw-document').classList.add('visible');
+      document.getElementById('nav-toggle').style.display = 'flex';
+      document.getElementById('print-toolbar').classList.add('visible');
+      document.body.style.overflow = 'auto';
+      setNavToggleIcon();
+      initScrollSpy();
+      if (window.innerWidth <= 768) addScrollHints();
+    } else {
+      errorEl.textContent = 'Incorrect password. Access denied.';
+      inputEl.classList.add('error');
+      inputEl.value = '';
+      inputEl.focus();
+      setTimeout(function() {
+        inputEl.classList.remove('error');
+        errorEl.textContent = '';
+      }, 2500);
+    }
+  }
+
+  // ── SIDE NAV ──────────────────────────────────────────────────────────
+  var navOpen = false;
+  document.getElementById('nav-toggle').style.display = 'none';
+
+  // Swipe right to close nav on mobile
+  var touchStartX = 0;
+  document.getElementById('side-nav').addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  document.getElementById('side-nav').addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (dx > 60 && navOpen) toggleNav();
+  }, { passive: true });
+
+  function setNavToggleIcon() {
+    var btn = document.getElementById('nav-toggle');
+    if (!btn) return;
+    if (navOpen) {
+      btn.innerHTML = '✕';
+      btn.style.writingMode = 'horizontal-tb';
+      btn.style.fontSize = '1.1rem';
+      btn.style.letterSpacing = '0';
+    } else if (window.innerWidth <= 768) {
+      btn.innerHTML = '&#9776;';
+      btn.style.writingMode = 'horizontal-tb';
+      btn.style.fontSize = '1.2rem';
+      btn.style.letterSpacing = '0';
+    } else {
+      btn.innerHTML = 'Sections';
+      btn.style.writingMode = 'vertical-rl';
+      btn.style.fontSize = '0.55rem';
+      btn.style.letterSpacing = '0.2em';
+    }
+  }
+
+  window.addEventListener('resize', setNavToggleIcon);
+
+  function toggleNav() {
+    navOpen = !navOpen;
+    document.getElementById('side-nav').classList.toggle('open', navOpen);
+    document.getElementById('nav-toggle').classList.toggle('shifted', navOpen);
+    document.getElementById('pw-document').classList.toggle('nav-open', navOpen);
+    document.body.style.overflow = (navOpen && window.innerWidth <= 768) ? 'hidden' : 'auto';
+    setNavToggleIcon();
+  }
+
+  function navClick(el) {
+    document.querySelectorAll('.nav-item').forEach(function(a) { a.classList.remove('active'); });
+    el.classList.add('active');
+    if (window.innerWidth <= 768) {
+      setTimeout(function() { if (navOpen) toggleNav(); }, 200);
+    }
+  }
+
+  // ── SCROLL SPY ────────────────────────────────────────────────────────
+  function initScrollSpy() {
+    var sections = document.querySelectorAll('[id^="section-"]');
+    var navItems = document.querySelectorAll('.nav-item');
+    if (!sections.length) return;
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          navItems.forEach(function(a) {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + id) {
+              a.classList.add('active');
+              a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
+
+    sections.forEach(function(s) { observer.observe(s); });
+  }
+
+  // ── PRINT TOOLBAR ─────────────────────────────────────────────────────
+  function hideToolbar() {
+    document.getElementById('print-toolbar').classList.remove('visible');
+  }
+
+  // ── PRINT / SAVE PDF ──────────────────────────────────────────────────
+  var _hiddenEls = [];
+
+  function getScope() { return document.getElementById('print-scope').value; }
+
+  function preparePrint() {
+    _hiddenEls = [];
+    var scope = getScope();
+    if (scope === 'all') return;
+    document.querySelectorAll('.page, .toc-section').forEach(function(page) {
+      var has = page.querySelector('#' + scope) || page.id === scope;
+      if (!has) { page.style.display = 'none'; _hiddenEls.push(page); }
+    });
+    document.querySelectorAll('.section-break').forEach(function(sec) {
+      if (sec.id !== scope) {
+        var parent = sec.closest('.page');
+        if (parent && parent.style.display !== 'none') {
+          sec.style.display = 'none'; _hiddenEls.push(sec);
+        }
+      }
+    });
+  }
+
+  function restoreAfterPrint() {
+    _hiddenEls.forEach(function(el) { el.style.display = ''; });
+    _hiddenEls = [];
+  }
+
+  function freezeEditable() {
+    document.querySelectorAll('[contenteditable]').forEach(function(el) {
+      el.setAttribute('data-ce', el.getAttribute('contenteditable'));
+      el.removeAttribute('contenteditable');
+    });
+  }
+
+  function thawEditable() {
+    document.querySelectorAll('[data-ce]').forEach(function(el) {
+      el.setAttribute('contenteditable', el.getAttribute('data-ce'));
+      el.removeAttribute('data-ce');
+    });
+  }
+
+  function printDoc() {
+    preparePrint(); freezeEditable(); window.print();
+    setTimeout(function() { thawEditable(); restoreAfterPrint(); }, 1000);
+  }
+
+  function savePDF() {
+    var sel = document.getElementById('print-scope');
+    var msg = sel.value === 'all' ? 'Full Document' : sel.options[sel.selectedIndex].text;
+    var isMobile = window.innerWidth <= 768;
+    var overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.innerHTML =
+      '<div style="border:1px solid #c9a84c;padding:' + (isMobile ? '28px 20px' : '40px 40px') + ';max-width:380px;width:100%;text-align:center;background:#1a1a1a;">' +
+        '<div style="font-size:0.6rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">Save as PDF</div>' +
+        '<div style="font-family:Georgia,serif;font-size:1rem;color:#fff;margin-bottom:12px;">' + msg + '</div>' +
+        '<div style="font-size:0.78rem;color:#9a9080;line-height:1.8;margin-bottom:20px;">' +
+          'In the print dialog:<br>' +
+          '<strong style="color:#d4cdc0;">Destination → Save as PDF</strong><br>' +
+          'then tap <strong style="color:#d4cdc0;">Save</strong>' +
+        '</div>' +
+        '<div id="_pdf_go" style="background:#c9a84c;color:#111;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:14px 24px;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;">Continue</div>' +
+      '</div>';
+    overlay.querySelector('#_pdf_go').addEventListener('click', function() {
+      document.body.removeChild(overlay);
+      preparePrint(); freezeEditable(); window.print();
+      setTimeout(function() { thawEditable(); restoreAfterPrint(); }, 1000);
+    });
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) document.body.removeChild(overlay);
+    });
+    document.body.appendChild(overlay);
+  }
+
+  window.addEventListener('beforeprint', function() { freezeEditable(); });
+  window.addEventListener('afterprint',  function() { thawEditable(); restoreAfterPrint(); });
+</script>
+</body>
+</html>
